@@ -1,0 +1,41 @@
+name: Vendor Borrowed Lives character assets
+on:
+  push:
+    paths:
+      - '.github/workflows/borrowed-lives-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate licensed GLB files
+        run: |
+          mkdir -p borrowed-lives/assets
+          for name in casual-man casual-woman business-man business-woman runner-woman doctor; do
+            curl --fail --location --retry 3 --max-time 60 "https://models.vinish.dev/people/$name.glb" -o "borrowed-lives/assets/$name.glb"
+          done
+          python3 - <<'PY'
+          import pathlib, struct, json
+          for p in pathlib.Path('borrowed-lives/assets').glob('*.glb'):
+              b=p.read_bytes()
+              assert len(b)>10000 and b[:4]==b'glTF', p
+              version,length=struct.unpack_from('<II',b,4)
+              assert version==2 and length==len(b), p
+              n,kind=struct.unpack_from('<II',b,12)
+              assert kind==0x4e4f534a, p
+              d=json.loads(b[20:20+n])
+              assert d.get('meshes') and d.get('skins') and d.get('animations'), p
+              print(p, len(b), [a.get('name') for a in d['animations']])
+          PY
+      - name: Commit assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add borrowed-lives/assets/*.glb
+          git diff --cached --quiet && exit 0
+          git commit -m "Vendor validated CC BY 4.0 character models"
+          git pull --rebase origin main
+          git push origin HEAD:main
