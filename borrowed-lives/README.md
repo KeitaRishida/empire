@@ -24,12 +24,12 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.31 (Together). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.32 (Fluid). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: ten districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
 - Body swapping preserves each identity's independent life state. Do not reduce this to a cosmetic skin switch. Provide the player control over interaction mode and movement style. Keep relationships consensual and independent of character gender.
-- Walking, running, third-person/first-person/portrait cameras, touch joystick, keyboard input and on-screen dialogue bubbles.
+- Walking and running with smooth or direct movement response, analog dead zone and speed-based animations; adjustable third-person camera distance and look sensitivity, outdoor camera obstruction handling, first-person/portrait views, touch joystick and keyboard input. Resident taps can open an explicit interaction menu, talk or swap; indoor companion navigation routes around obstacles.
 - Public and personal cars, AI traffic, parking, collision, gridlock recovery, paint, tuning, courier/taxi jobs, driving cameras and time trials.
 - Careers and work challenges; bank accounts, purchases, investments, business upgrades, housing styles and furnishings, reputation, weekly goals and achievements.
 - Friendships, gifts, dialogue, dating, partners, scheduled meetups, messages, favors and one walking companion who can follow into public interiors and share activities.
@@ -81,7 +81,7 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.31 — Together**.
+- Last documented build: **v0.32 — Fluid**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.30 — Living Lumen.
+- Previous release: v0.31 — Together.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
