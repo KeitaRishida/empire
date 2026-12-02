@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.40.2 (Express Yourself). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.40.3 (Anime Recovery). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.40.2 — Express Yourself**.
+- Last documented build: **v0.40.3 — Anime Recovery**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.40.1 — Controls.
+- Previous release: v0.40.2 — Express Yourself.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -226,3 +226,10 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - Existing taxi/courier/vehicle/property gameplay is unchanged. No story or environment additions. No new external assets or animation libraries.
 - Detailed face morphs and gestures require compatible VRM anime rigs; actual expression availability varies per model, and GLB/placeholder fallback avatars retain their existing animations. Unsupported face morphs are skipped. Procedural poses and gait transitions need real device visual testing; no promise of realistic motion capture or perfectly planted feet.
 - Backup: `borrowed-lives-backup-v0.40.1`. Game commit: `da122f06de8afcdcb314f199b63f3fe3275eb60f`. Three scripts compiled and 13 isolated tests passed for migration, blending, gesture timing/cancellation, cross-body style and independence from other NPCs. Full WebGL animation appearance, iPad performance, touch input and Pages deployment remain unverified.
+
+## Release notes — v0.40.3 Anime Recovery
+
+- Owner reported anime characters missing after v0.40.2. Exact device-side cause remains unknown; live Pages could not be independently accessed. Prioritize restoring compatible VRM models without discarding the new expression controls.
+- New animation errors are contained per avatar; fallback to the previous v0.40.1 gait, then a static VRM if necessary, rather than treating an animation error as a failed model load. Diagnostics record animation failures. Older-browser compatible own-property validation and invalid gesture guard added.
+- Try VRM before GLB fallback. Validate model header and retry a failed cached local asset through a cache-bypassing URL when online. Manual retry uses the existing bounded nearby-resident queue. Startup **Retry anime characters** and More → **Restore anime characters** are available. Preserve explicitly chosen appearance names in saves, even when a fallback loads. No deletion of saved progress or model cache.
+- Backup: `borrowed-lives-backup-v0.40.2`; game commit `7e6d3f057fd5e64cc4d77ac6a086d180080a6709`. Three scripts compiled; eight isolated animation-fallback and file-header tests passed. Actual anime asset download, rendering, iPad behaviour and public deployment still require verification. The original disappearance is not confirmed resolved.
