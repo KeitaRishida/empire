@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.40.1 (Controls). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.40.2 (Express Yourself). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.40.1 — Controls**.
+- Last documented build: **v0.40.2 — Express Yourself**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.40 — City Expansion.
+- Previous release: v0.40.1 — Controls.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -216,3 +216,13 @@ Owner requested familiar, sensible keyboard controls, specifically M for map, P 
 Touch controls now include separate Map, Phone, Home, Interact and Pause actions; the fixed top-right ESC button remains available. Body swaps still use deliberate resident selection instead of an accidental keyboard shortcut. Less frequently used narrative and expansion menus remain reachable through the phone/life menus; no narrative changes. Pause uses the existing modal simulation/render pause. In-game reference is available in pause and More/settings. Startup, vehicle, doorway and garage hints updated.
 
 Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4a82f87d47f2ca0` and `af305c0d89e468ba319ea5c236ed0f9b6ba4639f`. Three scripts compiled; 12 isolated keyboard mapping and context-selection tests passed. iPad physical keyboard, touch interaction, integrated gameplay and Pages deployment remain unverified.
+
+## Release notes — v0.40.2 Express Yourself
+
+- Owner wants more fluid character expressions and animation before further gameplay expansion, including the ability to express masculine body language in a feminine avatar (and vice versa). Animation choices are independent of avatar appearance and do not affect life statistics or relationships.
+- Press **G** or tap **Express**; also accessible from Phone and the anime Wardrobe. Choose masculine, feminine or neutral gait, independent natural/confident/relaxed/reserved idle posture, seven facial presets (neutral, happy, smile, angry, sad, relaxed, surprised), and three facial intensity settings. Face and posture selections open a preview camera.
+- **Carry my style between bodies** optionally preserves the player's gait, expression and posture across swaps; otherwise preferences are per identity. Persistent save fields migrate older saves to neutral facial expression and natural posture while retaining previous gait choices. Emotes are transient, not saved.
+- Eight procedural anime-rig gestures: wave, nod, shake head, shrug, celebrate, thinking, bow and salute. Gestures fade in/out and are cancelled by movement. Improved gait blending, idle breathing, small shifts in weight, head motion and arm carriage. Facial expression weights blend over time, with staggered blinking. NPC speech triggers brief smiles and approximate mouth motion (not phoneme lip sync or voiced dialogue).
+- Existing taxi/courier/vehicle/property gameplay is unchanged. No story or environment additions. No new external assets or animation libraries.
+- Detailed face morphs and gestures require compatible VRM anime rigs; actual expression availability varies per model, and GLB/placeholder fallback avatars retain their existing animations. Unsupported face morphs are skipped. Procedural poses and gait transitions need real device visual testing; no promise of realistic motion capture or perfectly planted feet.
+- Backup: `borrowed-lives-backup-v0.40.1`. Game commit: `da122f06de8afcdcb314f199b63f3fe3275eb60f`. Three scripts compiled and 13 isolated tests passed for migration, blending, gesture timing/cancellation, cross-body style and independence from other NPCs. Full WebGL animation appearance, iPad performance, touch input and Pages deployment remain unverified.
