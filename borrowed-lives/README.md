@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.40.3 (Anime Recovery). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.40.4 (Dating). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.40.3 — Anime Recovery**.
+- Last documented build: **v0.40.4 — Dating**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.40.2 — Express Yourself.
+- Previous release: v0.40.3 — Anime Recovery.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -233,3 +233,11 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - New animation errors are contained per avatar; fallback to the previous v0.40.1 gait, then a static VRM if necessary, rather than treating an animation error as a failed model load. Diagnostics record animation failures. Older-browser compatible own-property validation and invalid gesture guard added.
 - Try VRM before GLB fallback. Validate model header and retry a failed cached local asset through a cache-bypassing URL when online. Manual retry uses the existing bounded nearby-resident queue. Startup **Retry anime characters** and More → **Restore anime characters** are available. Preserve explicitly chosen appearance names in saves, even when a fallback loads. No deletion of saved progress or model cache.
 - Backup: `borrowed-lives-backup-v0.40.2`; game commit `7e6d3f057fd5e64cc4d77ac6a086d180080a6709`. Three scripts compiled; eight isolated animation-fallback and file-header tests passed. Actual anime asset download, rendering, iPad behaviour and public deployment still require verification. The original disappearance is not confirmed resolved.
+
+## Release notes — v0.40.4 Dating
+
+- Owner requested a dating system. Expanded the existing meetup and partner mechanics rather than creating a separate incompatible relationship system. No authored romance storyline, avatar-gender restrictions or changes to the existing taxi/courier gameplay.
+- Press **J**, or open Phone → Dating & relationships. Browse residents, view relationship profiles, track a person, send date invitations and review up to 12 recent dates per pair. Existing friendship is separate from a new reciprocal romantic-interest score. Flirting in person unlocks at friendship 35 and is limited to once per pair per in-game day. Invitations normally require friendship 55 and interest 25; partners can arrange dates without those minimums. One appointment per identity per day. Invitations are accepted when eligibility rules are met; this is a deterministic relationship simulation, not independent complex NPC romantic decision-making.
+- Choose from 13 date options (where the corresponding venue exists): free park, beach and garden walks; coffee, tea, dinner, desserts; books, gallery, cinema and arcade. Choose one of the available appointment times. NPC follows the existing meeting schedule, and both characters must be present at the venue during the appointment. Navigate there or wait using the dating menu. Talk to the date or use venue Activities to begin. Date costs are charged only at completion, not at invitation. Choose a conversational focus; the outing and focus matching the resident's preferences improve the result. Dates advance the in-game clock, improve friendship, mood and romantic interest, and generate a follow-up phone message. Existing walking companion mechanics are available afterward if the resident is nearby.
+- Become partners by asking in person after at least two dates, friendship 80 and romantic interest 65. Ending romance requires confirmation and retains date history while resetting romantic interest. Bonds belong to identities rather than the controller's carried animation preferences. Existing dating and partner saves migrate automatically with seeded romantic interest; existing friendships, dates and other gameplay progress preserved. No exclusivity restriction was introduced; the existing relationship model permits multiple romantic bonds.
+- Backup: `borrowed-lives-backup-v0.40.3`. Game commit: `87848f0bcdec94165f8e8263bc54426b83eccc64`. Three scripts compiled; 11 isolated tests passed for save migration, invitation eligibility/limits, date scoring, partner requirements and history bounds. Dates use existing menus and time advancement rather than bespoke couple animations or continuous shared activity cutscenes. Real iPad interactions, NPC arrival timing, anime rendering and public Pages deployment are unverified; the v0.40.3 anime recovery issue still requires device confirmation.
