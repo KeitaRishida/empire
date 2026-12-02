@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.36.2 (Touch Menu Fix). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.36.3 (Menu Escape). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: ten districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.36.2 — Touch Menu Fix**.
+- Last documented build: **v0.36.3 — Menu Escape**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.36.1 — Input & Save Polish.
+- Previous release: v0.36.2 — Touch Menu Fix.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -131,7 +131,7 @@ The owner requested that versions 0.36.1 through 0.36.20 be reserved for polishi
 | --- | --- | --- |
 | 0.36.1 | Input, modal isolation, save feedback | Committed; isolated tests passed |
 | 0.36.2 | iPad menu touch and scrolling regression | Committed; isolated tests passed |
-| 0.36.3 | Animation transitions and foot sliding | Planned |
+| 0.36.3 | Menu escape shortcuts, touch fallback and render pause | Committed; isolated tests passed |
 | 0.36.4 | Camera stability and obstruction | Planned |
 | 0.36.5 | Touch and keyboard control ergonomics | Planned |
 | 0.36.6 | NPC route planning and crowd congestion | Planned |
@@ -164,3 +164,10 @@ The owner requested that versions 0.36.1 through 0.36.20 be reserved for polishi
 - A modal backdrop and explicit pointer-event isolation prevent world controls from intercepting menu touches. All panel types (including custom minigames) are observed for visibility changes. Pointer capture is explicitly released for joystick, camera and pedals when opening menus, with stale capture guarded. Standard menus reset scroll position on opening.
 - Backup: `borrowed-lives-backup-v0.36.1`. Game commit: `5c493a8f2c2a6f9f91ddaa9ff50c71790be2a10e`.
 - Verification: three scripts compiled; eight isolated modal-state and capture-release tests passed. Actual Safari/iPad touch scrolling and tapping require device verification. Walking responsiveness work deferred to a later polish patch; no narrative or environmental changes.
+
+## Release notes — v0.36.3 Menu Escape
+
+- Owner reports More/settings touch input still fails after v0.36.2. Added physical Backquote (`~` / unshifted backtick) as an Escape alias, including key-value fallback, while preserving text entry. An independent top-right ESC button appears whenever a menu or update dialog is open. Ordinary Escape continues to work; an in-progress update cannot be interrupted through this shortcut.
+- Dedicated touch tap/swipe handling for the menu, ESC button, update card and right-side controls, with movement thresholds, duplicate click suppression and native mouse/keyboard click support. The menu is fixed-position, opaque and no longer uses backdrop blur. Paused 3D rendering while modal menus are open; the fishing timing minigame still advances when active.
+- Backup: `borrowed-lives-backup-v0.36.2`. Game commit: `42a7121e5201085bff94fffcccb642745b8f36e0`.
+- Validation: all three JavaScript scripts compiled and ten isolated shortcut/gesture tests passed. Real iPad touch input remains unverified; the original failure is not confirmed resolved. Animation polishing is deferred to another patch. No story or environment changes.
