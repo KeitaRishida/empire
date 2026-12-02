@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.36 (Everyday Details). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.36.1 (Input & Save Polish). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: ten districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -69,7 +69,7 @@ Suggested priorities, to be adjusted after owner feedback and actual playtests:
 5. Commit the update with a descriptive message and bump the visible version. Keep this README's feature baseline and current phase accurate.
 6. Report the exact committed version, tests actually performed, known limitations and rollback route. Do not claim GitHub Pages deployment, performance or live playtesting unless verified.
 
-Existing recovery builds: `borrowed-lives-v020/` and `borrowed-lives-recovery/` (v0.13). The in-game recovery and save tools should remain accessible. Backup branches preserve source versions (including v0.30 through v0.35); a branch alone is not necessarily a separately deployed playable page. If introducing a new playable recovery build, keep it outside the current service worker scope and provide a route back.
+Existing recovery builds: `borrowed-lives-v020/` and `borrowed-lives-recovery/` (v0.13). The in-game recovery and save tools should remain accessible. Backup branches preserve source versions (including v0.30 through v0.36); a branch alone is not necessarily a separately deployed playable page. If introducing a new playable recovery build, keep it outside the current service worker scope and provide a route back.
 
 ## Instructions for a new chat / coding assistant
 
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.36 — Everyday Details**.
+- Last documented build: **v0.36.1 — Input & Save Polish**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.35 — City Flow.
+- Previous release: v0.36 — Everyday Details.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -122,3 +122,38 @@ A useful prompt in a new chat:
 - Safe position searches for fast travel, loading and exiting interiors/vehicles avoid solid world geometry and parked/active traffic car footprints. More → Controls & movement → Check player position helps recover trapped pedestrians. Invalid resident indices are rejected.
 - Backup branch: `borrowed-lives-backup-v0.35`; older playable recovery builds remain available.
 - Validation: all three scripts compiled; five isolated safe-position tests passed (valid position, obstruction, no valid position, invalid coordinate and bounded search). Rendered startup, physical interactions, complete save restoration and actual iPad gameplay remain unverified; public deployment not confirmed.
+
+## Dedicated polishing cycle — v0.36.1 to v0.36.20
+
+The owner requested that versions 0.36.1 through 0.36.20 be reserved for polishing existing gameplay and mechanics. Do not expand the story, start an environment redesign, add unrelated features or invent version bumps for work not performed. Each patch should be independently backed up, tested and documented. The version numbers below are intended focus areas, not commitments that these fixes have already been made. Adjust the order when real playtesting reveals higher-priority bugs; do not claim a system is polished without evidence.
+
+| Patch | Planned polish focus | Status |
+| --- | --- | --- |
+| 0.36.1 | Input, modal isolation, save feedback | Committed; isolated tests passed |
+| 0.36.2 | Walking responsiveness, collision sliding | Planned |
+| 0.36.3 | Animation transitions and foot sliding | Planned |
+| 0.36.4 | Camera stability and obstruction | Planned |
+| 0.36.5 | Touch and keyboard control ergonomics | Planned |
+| 0.36.6 | NPC route planning and crowd congestion | Planned |
+| 0.36.7 | NPC daily routines and venue transitions | Planned |
+| 0.36.8 | Indoor interactions and resident movement | Planned |
+| 0.36.9 | Companion navigation and transitions | Planned |
+| 0.36.10 | Conversation and body-swap reliability | Planned |
+| 0.36.11 | Vehicle acceleration, braking and grip | Planned |
+| 0.36.12 | Collision damage, contact response and recovery | Planned |
+| 0.36.13 | AI traffic and pedestrian safety | Planned |
+| 0.36.14 | Driving jobs and checkpoint accuracy | Planned |
+| 0.36.15 | Careers, hobbies and minigame consistency | Planned |
+| 0.36.16 | Economy, needs, progression and reward balance | Planned |
+| 0.36.17 | Save migration and recovery safeguards | Planned |
+| 0.36.18 | Memory, frame time and model-loading audit | Planned |
+| 0.36.19 | PWA update, offline and background-pause audit | Planned |
+| 0.36.20 | Regression testing and release stabilization | Planned |
+
+## Release notes — v0.36.1 Input & Save Polish
+
+- World keyboard shortcuts, joystick, camera drag and driving pedals are blocked by modals, the update sheet or inactive gameplay. Escape closes ordinary menus; arcade number keys still work in their minigame. Opening/closing regular menus clears held controls. Lost camera pointer capture is handled.
+- Touch Activities and Q use the same context action; Q no longer exits vehicles unintentionally. Conversations require a nearby eligible resident. Existing story content is unchanged; automatic investigation ticks do not run behind menus.
+- Manual save reports storage failure rather than unconditional success. Export is cancelled if saving current progress fails. Minimap resident dots use their world positions.
+- Backup: `borrowed-lives-backup-v0.36`. Game commit: `d02532582ca044211189e0522a9861d239a3bded`.
+- Verification: three JavaScript scripts compiled; eleven isolated input and storage tests passed. Full browser/iPad integration, startup and live deployment are still unverified. No claim of completed 0.36.2–0.36.20 work.
