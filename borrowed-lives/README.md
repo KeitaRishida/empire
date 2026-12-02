@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.34 (Grip). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.35 (City Flow). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: ten districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -69,7 +69,7 @@ Suggested priorities, to be adjusted after owner feedback and actual playtests:
 5. Commit the update with a descriptive message and bump the visible version. Keep this README's feature baseline and current phase accurate.
 6. Report the exact committed version, tests actually performed, known limitations and rollback route. Do not claim GitHub Pages deployment, performance or live playtesting unless verified.
 
-Existing recovery builds: `borrowed-lives-v020/` and `borrowed-lives-recovery/` (v0.13). The in-game recovery and save tools should remain accessible. Backup branches preserve source versions (including v0.30, v0.31, v0.32 and v0.33); a branch alone is not necessarily a separately deployed playable page. If introducing a new playable recovery build, keep it outside the current service worker scope and provide a route back.
+Existing recovery builds: `borrowed-lives-v020/` and `borrowed-lives-recovery/` (v0.13). The in-game recovery and save tools should remain accessible. Backup branches preserve source versions (including v0.30, v0.31, v0.32, v0.33 and v0.34); a branch alone is not necessarily a separately deployed playable page. If introducing a new playable recovery build, keep it outside the current service worker scope and provide a route back.
 
 ## Instructions for a new chat / coding assistant
 
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.34 — Grip**.
+- Last documented build: **v0.35 — City Flow**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.33 — Motor City.
+- Previous release: v0.34 — Grip.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -103,3 +103,13 @@ A useful prompt in a new chat:
 - Driving jobs now check total vehicle speed including lateral slip before completing. Personal car damage is saved even when a parked personal vehicle is struck, and disposed private car shell geometry reduces resource retention.
 - Backup branch: `borrowed-lives-backup-v0.33`. Existing playable v0.20 and v0.13 recovery remain available.
 - Validation: all three JavaScript scripts compiled; eight isolated tests passed for acceleration, braking, lateral grip, handbrake yaw, wet grip, damage-related power, reverse steering and recovery candidate bounds. Actual rendered gameplay, handling feel, recovery integration and iPad frame rate remain unverified; live Pages deployment has not been confirmed.
+
+## Release notes — v0.35 City Flow
+
+- Mechanics phase only; no new stories or environment art.
+- Local collision avoidance for the player, nearby NPC pedestrians and companions; pedestrians choose alternative movement directions around people and rotated vehicle footprints. Movement permits escape from existing overlaps rather than trapping residents.
+- NPC path planning has bounded retry intervals and per-frame budgets. Arrivals near indoor entrances tolerate small crowds; repeated offscreen route failures may relocate distant NPCs to their scheduled destination.
+- Public interior residents receive unoccupied, walkable positions and periodically walk to another valid location using indoor pathfinding. If no position is available they wait outside the rendered interior rather than stacking on top of another resident.
+- More → Controls & movement → Reset pedestrian routes clears stale routes and retry state.
+- Backup branch: `borrowed-lives-backup-v0.34`. Earlier recovery builds remain available.
+- Verification: all three JavaScript scripts compiled; seven isolated tests passed for free movement, pedestrian avoidance, static obstructions, overlap escape, rotated vehicle clearance, vehicle avoidance and zero movement. Actual crowd behaviour, indoor navigation, game startup, rendered iPad performance and live Pages deployment remain unverified. This is local avoidance, not a full crowd physics simulation.
