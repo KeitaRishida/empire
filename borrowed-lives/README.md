@@ -24,9 +24,9 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.36.3 (Menu Escape). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.40 (City Expansion). It is a code inventory, not a claim that every feature has been playtested:
 
-- Lumen: ten districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
+- Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
 - Body swapping preserves each identity's independent life state. Do not reduce this to a cosmetic skin switch. Provide the player control over interaction mode and movement style. Keep relationships consensual and independent of character gender.
 - Walking and running with smooth or direct movement response, analog dead zone and speed-based animations; adjustable third-person camera distance and look sensitivity, outdoor camera obstruction handling, first-person/portrait views, touch joystick and keyboard input. Resident taps can open an explicit interaction menu, talk or swap; indoor companion navigation routes around obstacles.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.36.3 — Menu Escape**.
+- Last documented build: **v0.40 — City Expansion**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.36.2 — Touch Menu Fix.
+- Previous release: v0.36.3 — Menu Escape.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -125,7 +125,7 @@ A useful prompt in a new chat:
 
 ## Dedicated polishing cycle — v0.36.1 to v0.36.20
 
-The owner requested that versions 0.36.1 through 0.36.20 be reserved for polishing existing gameplay and mechanics. Do not expand the story, start an environment redesign, add unrelated features or invent version bumps for work not performed. Each patch should be independently backed up, tested and documented. The version numbers below are intended focus areas, not commitments that these fixes have already been made. Adjust the order when real playtesting reveals higher-priority bugs; do not claim a system is polished without evidence.
+The owner requested that versions 0.36.1 through 0.36.20 be reserved for polishing existing gameplay and mechanics. After v0.36.3, the owner explicitly requested a large map expansion, shops, underground interiors and purchasable apartments/garages as v0.40. This is an authorized exception to the polish sequence, not a general authorization to advance to story development. Patches 0.36.4–0.36.20 were not performed; their planned polish work remains relevant. Do not expand the story, start an environment redesign, add unrelated features or invent version bumps for work not performed. Each patch should be independently backed up, tested and documented. The version numbers below are intended focus areas, not commitments that these fixes have already been made. Adjust the order when real playtesting reveals higher-priority bugs; do not claim a system is polished without evidence.
 
 | Patch | Planned polish focus | Status |
 | --- | --- | --- |
@@ -171,3 +171,14 @@ The owner requested that versions 0.36.1 through 0.36.20 be reserved for polishi
 - Dedicated touch tap/swipe handling for the menu, ESC button, update card and right-side controls, with movement thresholds, duplicate click suppression and native mouse/keyboard click support. The menu is fixed-position, opaque and no longer uses backdrop blur. Paused 3D rendering while modal menus are open; the fishing timing minigame still advances when active.
 - Backup: `borrowed-lives-backup-v0.36.2`. Game commit: `42a7121e5201085bff94fffcccb642745b8f36e0`.
 - Validation: all three JavaScript scripts compiled and ten isolated shortcut/gesture tests passed. Real iPad touch input remains unverified; the original failure is not confirmed resolved. Animation polishing is deferred to another patch. No story or environment changes.
+
+## Release notes — v0.40 City Expansion
+
+- Owner explicitly requested v0.40, an expanded map, many different stores, interiors far below the map in the style of older GTA games, and purchasable apartments with working garages. No story additions.
+- World bounds expanded from approximately 383 × 574 to 575 × 830 world units (2.17× rectangular land area). Streamed grid expanded from 54 to 117 chunks; 6 additional named districts: Eastport, Copper Industrial, Northgate, South Bay, Orchard Heights and High Street. Existing coordinates retained; map, pedestrian navigation, car collision boundaries and traffic routes extended. Nearby traffic selection retains the original 8/18 vehicle budget depending on graphics mode.
+- 24 new named stores and facilities (grocery, bakeries, pharmacy/clinic, electronics/music, garage and motors, gym, fashion, restaurants, florists, bookshop, gallery, lounge and more). Stores have functional activities using shared interior templates appropriate to category, not 24 completely unique bespoke rooms or item systems. Existing 19 venues retained.
+- Public and private interiors render in a separate scene group at Y=-120, with local movement and collision coordinates preserved. Avatar parents, camera, speech projection and player marker follow the interior layer. Surface city hidden during interior visits; interiors are constructed on demand. This is a teleport-based interior system, not physically connected stairs or elevators.
+- Six independently purchasable physical apartment addresses with one-car garages: Eastport Apartments (650 cr), Copper Lofts (950 cr), Northgate Residence (1,300 cr), Coral Bay Apartments (1,600 cr), Orchard House (2,300 cr), High Street Penthouse (3,600 cr). Apartment interior shares the existing layout with property-specific décor/rest bonuses. Purchase at the property entrance; access from Money & ownership or city map. Active purchased apartment becomes H/home shortcut destination; original home remains selectable.
+- Drive to an owned garage, stop within the entrance radius and press E (or Q / touchscreen Home/Activities), then confirm storage. Walk into the garage to see the parked car. Retrieve via Q/Activities at the garage. Stored public cars preserve model/slot/damage and are withheld from outdoor spawning; personal cars cannot be called or sold while stored. Bays are independent per identity and property. Public cars return to the ordinary public vehicle pool after retrieval. Garage storage is a proximity-triggered transition, not a continuous drive-through interior; retrieval places the vehicle in nearby clear space. One car per garage. Existing personal garage purchase/paint/tuning mechanics retained.
+- Backup branch: `borrowed-lives-backup-v0.36.3`. Map/shops commit `0138ac74c035be729ee3b5f8ba76c8941a6833be`; ownership commit `04403c390569dfe433cbc7bb0219a9e66c622662`; integration commit `85e1f25a174b4417e664e250d7dcfe5f2749f375`. Previous playable recovery builds remain available.
+- Verification: 3 scripts compiled, 8 isolated property normalization/deduplication tests and 3 traffic selection tests passed. Mocked procedural generation produced 117 chunks, 24 store entrances, 6 apartment entrances and 6 garage entrances with distinct IDs and clear entrance footprints. No full WebGL/browser/iPad runtime test performed; live GitHub Pages deployment and real frame rate are unverified. The outstanding touchscreen issue from v0.36.3 also still needs device confirmation.
