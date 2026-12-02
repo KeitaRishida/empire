@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.40.8 (Living Interiors). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.40.9 (Waypoint Control). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.40.8 — Living Interiors**.
+- Last documented build: **v0.40.9 — Waypoint Control**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.40.7 — Keyboard Menus.
+- Previous release: v0.40.8 — Living Interiors.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -267,3 +267,9 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - Cafés, diners and restaurants: 12 seats per café room, plates/food/cups on tables, seated eating and drinking motions with held food/cup props and joint targets that move the hand between table and mouth. Libraries/bookshops: six seated reading stations, shelves and browsing, open books, lowered gaze, preference for seated study for most residents. Fashion stores: garment silhouettes, facing racks, reaching and looking at garments. Studios: six chairs with desks/screens/keyboards and seated typing. Grocery/electronics: shelf browsing. Arcade: play motions. Cinema: seated spectators. Gym: exercise motions. Clinic and garage/motor: counter or equipment inspection. Shared templates retained; these are procedural loops, not handcrafted motion-capture clips or independently simulated inventories.
 - Reuses the v0.40.6 seating solver for varying VRM proportions. Non-VRM models retain simplified fallback poses. Talking to residents, companion invitations, body swaps, leaving rooms and resetting routes release stations and remove held props. Activity state is transient, not a new save schema; existing jobs, relationships, preferences and economy preserved. No new story content or player activity animation changes.
 - Backup: `borrowed-lives-backup-v0.40.7`. Game commits: `ded8ac86dca589c7f862604888de44b79709bdd1`, `1f6b34f20c6700b624081da1f808ed1e1335eab4`. Three scripts compiled; nine isolated station reservation/preference tests passed. Mock room generation checked all 12 room templates: 112/112 station approach points walkable using static room collision rules. Actual route completion, chair alignment, motion quality, model-specific clipping, iPad FPS and live deployment remain unverified.
+
+## Release notes — v0.40.9 Waypoint Control
+
+- Owner reported being unable to remove a Find a person waypoint. Press **U** during gameplay to clear all manually selected resident, destination and mystery tracking. The top of the M/Map menu now shows current personal tracking and a Clear all waypoints action; the pause menu and More/Navigation also expose it. Selecting an already marked ordinary venue offers Remove waypoint. HUD and minimap are refreshed immediately.
+- A saved Objective guidance ON/OFF option in the map and navigation menus hides automatic identity-story, project and chapter guidance without deleting progress. Active delivery/taxi and appointment markers are deliberately retained. Personal waypoints may still be set with guidance off. No story or gameplay expansion.
+- Backup: `borrowed-lives-backup-v0.40.8`. Game commit: `c00ecfabd19620973392bd9efd2882e71c1fb8d9`. Three scripts compiled; four isolated clearing-state checks passed. Integrated iPad behaviour and Pages deployment remain unverified.
