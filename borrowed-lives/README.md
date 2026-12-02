@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.36.1 (Input & Save Polish). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.36.2 (Touch Menu Fix). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: ten districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.36.1 — Input & Save Polish**.
+- Last documented build: **v0.36.2 — Touch Menu Fix**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.36 — Everyday Details.
+- Previous release: v0.36.1 — Input & Save Polish.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -130,7 +130,7 @@ The owner requested that versions 0.36.1 through 0.36.20 be reserved for polishi
 | Patch | Planned polish focus | Status |
 | --- | --- | --- |
 | 0.36.1 | Input, modal isolation, save feedback | Committed; isolated tests passed |
-| 0.36.2 | Walking responsiveness, collision sliding | Planned |
+| 0.36.2 | iPad menu touch and scrolling regression | Committed; isolated tests passed |
 | 0.36.3 | Animation transitions and foot sliding | Planned |
 | 0.36.4 | Camera stability and obstruction | Planned |
 | 0.36.5 | Touch and keyboard control ergonomics | Planned |
@@ -157,3 +157,10 @@ The owner requested that versions 0.36.1 through 0.36.20 be reserved for polishi
 - Manual save reports storage failure rather than unconditional success. Export is cancelled if saving current progress fails. Minimap resident dots use their world positions.
 - Backup: `borrowed-lives-backup-v0.36`. Game commit: `d02532582ca044211189e0522a9861d239a3bded`.
 - Verification: three JavaScript scripts compiled; eleven isolated input and storage tests passed. Full browser/iPad integration, startup and live deployment are still unverified. No claim of completed 0.36.2–0.36.20 work.
+
+## Release notes — v0.36.2 Touch Menu Fix
+
+- Owner reported touchscreen controls in the bottom-right More/settings menu stopped working when opened. Removed page-wide touch-action suppression; only game canvas, joystick and driving pedals suppress native gestures. Menu buttons permit vertical panning, have minimum 44px touch targets, and menus use native iOS momentum scrolling.
+- A modal backdrop and explicit pointer-event isolation prevent world controls from intercepting menu touches. All panel types (including custom minigames) are observed for visibility changes. Pointer capture is explicitly released for joystick, camera and pedals when opening menus, with stale capture guarded. Standard menus reset scroll position on opening.
+- Backup: `borrowed-lives-backup-v0.36.1`. Game commit: `5c493a8f2c2a6f9f91ddaa9ff50c71790be2a10e`.
+- Verification: three scripts compiled; eight isolated modal-state and capture-release tests passed. Actual Safari/iPad touch scrolling and tapping require device verification. Walking responsiveness work deferred to a later polish patch; no narrative or environmental changes.
