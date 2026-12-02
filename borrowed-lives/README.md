@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.40.7 (Keyboard Menus). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.40.8 (Living Interiors). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.40.7 — Keyboard Menus**.
+- Last documented build: **v0.40.8 — Living Interiors**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.40.6 — Seated Pose Fix.
+- Previous release: v0.40.7 — Keyboard Menus.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -260,3 +260,10 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - Owner confirmed the seated pose looks better and requested keyboard-only menu navigation. Arrow keys now navigate selectable controls in ordinary panels, the startup menu, update dialog, visible NPC dialogue, and grid-based career/hobby/arcade menus. The first enabled control is selected on opening; disabled or hidden items are skipped. The selection is visibly highlighted and scrolls into view as needed. Left/right support spatial movement in grids; vertical lists wrap at their ends. Enter or Space activates the highlighted choice. Home/End jump to first/last, Page Up/Down move eight choices. Tilde/backtick/Escape retains pause and close behavior. Existing number shortcuts and text-entry behavior remain. Touch and mouse are retained, and native focus synchronizes with the selection. Hardware event fallback handles missing or Unidentified keyboard codes.
 - Gameplay movement and camera arrows remain unchanged outside menus. Furniture-action controls remain protected. Map destinations are keyboard-selectable through the venue list, not the clickable map canvas itself. No gameplay, environment, animation or story expansion in this patch.
 - Backup: `borrowed-lives-backup-v0.40.6`. Game commits: `e442ecdc0bbbbabd296fbef7f232335c871b897e`, `462dfe68bbf90e5c7a5cb28a63f38f17307c4dfa`. Three scripts compiled; 15 isolated navigation/input tests and four event-code fallback tests passed. Physical iPad keyboard, Safari scrolling and real minigame integration remain unverified, as does live deployment.
+
+## Release notes — v0.40.8 Living Interiors
+
+- Owner supplied a studio screenshot showing residents standing around instead of working, and requested activity-specific indoor animations. Public rooms now expose actual furniture/display stations with separate walkable approach positions, occupancy reservations, a time-limited activity state and release/reassignment. Residents walk to stations, face the object, sit if appropriate, carry out procedural motions for approximately 18–38 seconds (longer for cinema), then move on. Fixed the previous routine that could repeatedly choose the same standing location. Each resident's station is exclusive; blocked or unreachable approaches are skipped/retried and overflow residents use available standing activities or walk elsewhere.
+- Cafés, diners and restaurants: 12 seats per café room, plates/food/cups on tables, seated eating and drinking motions with held food/cup props and joint targets that move the hand between table and mouth. Libraries/bookshops: six seated reading stations, shelves and browsing, open books, lowered gaze, preference for seated study for most residents. Fashion stores: garment silhouettes, facing racks, reaching and looking at garments. Studios: six chairs with desks/screens/keyboards and seated typing. Grocery/electronics: shelf browsing. Arcade: play motions. Cinema: seated spectators. Gym: exercise motions. Clinic and garage/motor: counter or equipment inspection. Shared templates retained; these are procedural loops, not handcrafted motion-capture clips or independently simulated inventories.
+- Reuses the v0.40.6 seating solver for varying VRM proportions. Non-VRM models retain simplified fallback poses. Talking to residents, companion invitations, body swaps, leaving rooms and resetting routes release stations and remove held props. Activity state is transient, not a new save schema; existing jobs, relationships, preferences and economy preserved. No new story content or player activity animation changes.
+- Backup: `borrowed-lives-backup-v0.40.7`. Game commits: `ded8ac86dca589c7f862604888de44b79709bdd1`, `1f6b34f20c6700b624081da1f808ed1e1335eab4`. Three scripts compiled; nine isolated station reservation/preference tests passed. Mock room generation checked all 12 room templates: 112/112 station approach points walkable using static room collision rules. Actual route completion, chair alignment, motion quality, model-specific clipping, iPad FPS and live deployment remain unverified.
