@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.40.5 (Rest & Motion). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.40.6 (Seated Pose Fix). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.40.5 — Rest & Motion**.
+- Last documented build: **v0.40.6 — Seated Pose Fix**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.40.4 — Dating.
+- Previous release: v0.40.5 — Rest & Motion.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -248,3 +248,9 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - F/Interact at the vanity or desk now sits the character on the existing stool/chair. Q opens their contextual menus. Use F, Q, Escape/backtick or the fixed top-right Finish/Stand up button to exit the action. Seated actions do not advance time or pay rewards. Other movement and shortcuts are locked during the short furniture action; scene rendering continues with a dedicated camera. Backgrounding pauses the animation. Saves always record a safe standing anchor, not the temporary position on the bed or chair. Reloading does not resume the animation.
 - Added four emotes under G/Express: Stretch, Yawn, Hands on hips, Little dance. A completed sleep/nap triggers a waking stretch when an anime model is loaded. Existing facial expression, gait and animation-recovery systems remain in place. Furniture posing uses VRM bones when supported; fallback avatars have simplified poses (GLB models retain their existing idle clip while the root lies/sits). No new story, environment or dating mechanics.
 - Backup: `borrowed-lives-backup-v0.40.4`. Game commit: `ad5b08c77ccb4a760bb35cf485a5ce31f6265305`. Three scripts compiled; ten isolated furniture timeline and input-gating tests passed. Full WebGL pose alignment, bed/clothing clipping, sleep reward integration, iPad touchscreen/keyboard and live Pages deployment remain unverified. Procedural animations are not motion-captured clips.
+
+## Release notes — v0.40.6 Seated Pose Fix
+
+- Owner supplied an iPad screenshot of Hana sitting at the vanity with her legs directed away from the vanity, unnatural posture and hanging arms. Replaced hard-coded seated Euler leg angles with a two-link geometric solver using the individual VRM rig's measured thigh/shin lengths and forward direction of the actual furniture. Hip height is adjusted relative to the seat cushion, ankle targets aim toward the floor when reachable, and forearms are angled toward the lap. Lowered vanity stool, adjusted desk seating, and moved the seated camera toward a side view. Applies to bed-edge sitting too; feet may hang naturally from the taller bed.
+- Added a short reverse sit-to-stand transition for vanity and desk. Sleep rewards, movement styles, date mechanics and other existing gameplay unchanged. No new story content.
+- Backup: `borrowed-lives-backup-v0.40.5`. Game commit: `14cf0f3c57f4595b0b99c927c8eaee2beb39a743`. Three scripts compiled; seven isolated seating geometry checks passed, including 36 limb-length/height combinations. An initial overly strict knee-position assertion failed before commit; the target was adjusted and tests rerun successfully. Actual VRM bone retargeting, clothing clipping, posture and foot contact on Hana's specific avatar still need device verification. Live Pages deployment unverified.
