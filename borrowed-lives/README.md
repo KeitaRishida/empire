@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.40 (City Expansion). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.40.1 (Controls). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.40 — City Expansion**.
+- Last documented build: **v0.40.1 — Controls**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.36.3 — Menu Escape.
+- Previous release: v0.40 — City Expansion.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -182,3 +182,37 @@ The owner requested that versions 0.36.1 through 0.36.20 be reserved for polishi
 - Drive to an owned garage, stop within the entrance radius and press E (or Q / touchscreen Home/Activities), then confirm storage. Walk into the garage to see the parked car. Retrieve via Q/Activities at the garage. Stored public cars preserve model/slot/damage and are withheld from outdoor spawning; personal cars cannot be called or sold while stored. Bays are independent per identity and property. Public cars return to the ordinary public vehicle pool after retrieval. Garage storage is a proximity-triggered transition, not a continuous drive-through interior; retrieval places the vehicle in nearby clear space. One car per garage. Existing personal garage purchase/paint/tuning mechanics retained.
 - Backup branch: `borrowed-lives-backup-v0.36.3`. Map/shops commit `0138ac74c035be729ee3b5f8ba76c8941a6833be`; ownership commit `04403c390569dfe433cbc7bb0219a9e66c622662`; integration commit `85e1f25a174b4417e664e250d7dcfe5f2749f375`. Previous playable recovery builds remain available.
 - Verification: 3 scripts compiled, 8 isolated property normalization/deduplication tests and 3 traffic selection tests passed. Mocked procedural generation produced 117 chunks, 24 store entrances, 6 apartment entrances and 6 garage entrances with distinct IDs and clear entrance footprints. No full WebGL/browser/iPad runtime test performed; live GitHub Pages deployment and real frame rate are unverified. The outstanding touchscreen issue from v0.36.3 also still needs device confirmation.
+
+## Release notes — v0.40.1 Controls
+
+Owner requested familiar, sensible keyboard controls, specifically M for map, P for phone, tilde/backtick for pause/escape, E for entering a car, and unchanged WASD/arrow keys. E now exclusively enters/exits vehicles; F interacts with building entrances/exits and nearby furniture, and F or Q stores a car at an owned garage. The v0.40 garage instructions above are historical and superseded by this table.
+
+| Key | Action |
+| --- | --- |
+| W A S D | Walk / drive (W accelerate, S reverse, A/D steer) |
+| Arrow keys | Look / camera rotation |
+| Shift | Run / drift |
+| Space | Vehicle brake |
+| E | Enter / exit vehicle |
+| F | Interact with doors / furniture; store car near owned garage |
+| Q | Contextual activities / store vehicle at owned garage |
+| T | Talk to resident |
+| 1–4 | Dialogue choices |
+| M | City map |
+| P | Phone |
+| ~ / backtick / Esc | Open pause menu; close current menu or conversation |
+| C | Camera |
+| H | Home |
+| V | Wardrobe |
+| R | Driving contracts (courier, taxi, trial) |
+| Z | Vehicle repair |
+| L | Life menu |
+| I | Carry bag |
+| B | Money and ownership |
+| K | Hobbies |
+| N | Social |
+| X | Companions |
+
+Touch controls now include separate Map, Phone, Home, Interact and Pause actions; the fixed top-right ESC button remains available. Body swaps still use deliberate resident selection instead of an accidental keyboard shortcut. Less frequently used narrative and expansion menus remain reachable through the phone/life menus; no narrative changes. Pause uses the existing modal simulation/render pause. In-game reference is available in pause and More/settings. Startup, vehicle, doorway and garage hints updated.
+
+Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4a82f87d47f2ca0` and `af305c0d89e468ba319ea5c236ed0f9b6ba4639f`. Three scripts compiled; 12 isolated keyboard mapping and context-selection tests passed. iPad physical keyboard, touch interaction, integrated gameplay and Pages deployment remain unverified.
