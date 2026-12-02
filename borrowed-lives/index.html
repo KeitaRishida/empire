@@ -402,7 +402,7 @@ if(plan.kind==='work'){r.workMinutes+=minutes;if(r.workMinutes>=120&&p.lastShift
 if(plan.kind==='leisure'||plan.kind==='evening'){p.mood=cap(p.mood+minutes*.03);if(r.socialDay!==day){r.socialDay=day;let j=(i+1+(day%3))%avatars.length;if(j!==player&&j!==i){let other=life.people[j];let value=cap((p.friends[j]+other.friends[i])/2+2);p.friends[j]=other.friends[i]=value}}}}
 function simulateInterval(day,from,to){for(let i=0;i<avatars.length;i++){if(i===player)continue;for(let t=from;t<to;t+=15){let span=Math.min(15,to-t),sample=t+span*.5;let plan=npcDestination(i,sample,forecast(day,sample));npcLifeStep(i,span,plan,true,day)}}}
 function relocateDistantNPCs(){weather=forecast(life.day,clock);for(let i=0;i<avatars.length;i++){if(i===player)continue;let a=avatars[i],plan=npcDestination(i),goal=npcGoal(i,plan),p=worldPos(a);if(inside||p.distanceTo(avatars[player].root.position)>85){p.set(goal.x,0,goal.z);a.npcPath=null;a.npcKey=null;a.npcTravel=false;markNPCInside(a,plan)}}}
-let pathBudget=3;for(let i=18;i<avatars.length;i++){if(saved?.pos?.[i])continue;let a=avatars[i],plan=npcDestination(i),g=npcGoal(i,plan);a.root.position.set(g.x,0,g.z);markNPCInside(a,plan)}
+let pathBudget=3;
 function updateNPC(a,i,dt,far=false){let plan=npcDestination(i),goal=npcGoal(i,plan),p=worldPos(a),dist=Math.hypot(goal.x-p.x,goal.z-p.z),key=plan.kind+':'+plan.v.id+':'+weather.id;
 let arrived=dist<.9;a.npcTravel=!arrived;a.npcStatus=plan.text;a.npcAt=plan.v.name;
 if(arrived){a.npcPath=null;a.npcKey=key;a.npcStuck=0;markNPCInside(a,plan);npcLifeStep(i,dt*.85,plan,true,life.day);if(!far)anim(a,false,dt);return}
@@ -483,6 +483,7 @@ function buildingAction(){if(!playing)return;if(publicRoom){exitPublic();return}
 function markNPCInside(a,plan){a.npcRoom=publicTypes[plan.v.id]?plan.v.id:null;a.npcIndoor=!!a.npcRoom||plan.kind==='sleep'||plan.kind==='morning'||plan.kind==='home'}
 
 
+for(let i=18;i<avatars.length;i++){if(saved?.pos?.[i])continue;let a=avatars[i],plan=npcDestination(i),g=npcGoal(i,plan);a.root.position.set(g.x,0,g.z);markNPCInside(a,plan)}
 /* Per-identity objectives persist in the existing save. */
 const storyNames=['The missing negatives','A dress for tomorrow','The forgotten regular','The unfinished assignment','Blueprint for nowhere','The impossible melody','The silver accessory','The unwritten chapter','The last order','The borrowed steps','The second horizon','A recipe from yesterday','The empty mannequin','Table for nobody','The midnight blossom','The unfamiliar blend','The hidden level','The missing frame'];
 const storySites=['harbor','atelier','cafe','books','hill','studio','mall','books','cafe','garden','beach','sunset','mall','bistro','garden','tea','arcade','cinema'];
