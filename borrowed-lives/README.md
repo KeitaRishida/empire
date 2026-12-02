@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.40.4 (Dating). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.40.5 (Rest & Motion). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.40.4 — Dating**.
+- Last documented build: **v0.40.5 — Rest & Motion**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.40.3 — Anime Recovery.
+- Previous release: v0.40.4 — Dating.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -241,3 +241,10 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - Choose from 13 date options (where the corresponding venue exists): free park, beach and garden walks; coffee, tea, dinner, desserts; books, gallery, cinema and arcade. Choose one of the available appointment times. NPC follows the existing meeting schedule, and both characters must be present at the venue during the appointment. Navigate there or wait using the dating menu. Talk to the date or use venue Activities to begin. Date costs are charged only at completion, not at invitation. Choose a conversational focus; the outing and focus matching the resident's preferences improve the result. Dates advance the in-game clock, improve friendship, mood and romantic interest, and generate a follow-up phone message. Existing walking companion mechanics are available afterward if the resident is nearby.
 - Become partners by asking in person after at least two dates, friendship 80 and romantic interest 65. Ending romance requires confirmation and retains date history while resetting romantic interest. Bonds belong to identities rather than the controller's carried animation preferences. Existing dating and partner saves migrate automatically with seeded romantic interest; existing friendships, dates and other gameplay progress preserved. No exclusivity restriction was introduced; the existing relationship model permits multiple romantic bonds.
 - Backup: `borrowed-lives-backup-v0.40.3`. Game commit: `87848f0bcdec94165f8e8263bc54426b83eccc64`. Three scripts compiled; 11 isolated tests passed for save migration, invitation eligibility/limits, date scoring, partner requirements and history bounds. Dates use existing menus and time advancement rather than bespoke couple animations or continuous shared activity cutscenes. Real iPad interactions, NPC arrival timing, anime rendering and public Pages deployment are unverified; the v0.40.3 anime recovery issue still requires device confirmation.
+
+## Release notes — v0.40.5 Rest & Motion
+
+- Owner requested sleep animations activated by approaching the bed and pressing Interact. In a private apartment (H/Home), approach the bed from its foot and press **F** or tap **Interact** to sleep until 07:00. Q/Activities near the bed opens a choice of full sleep or a one-hour nap. Both use a short, real-time procedural sequence: walk to the approach anchor, sit, lie back on the mattress, close eyes, breathe, wake and stand. Full sleep retains the existing energy, hunger and mood rewards; naps retain their existing benefit. Time advances once per completed or skipped rest.
+- F/Interact at the vanity or desk now sits the character on the existing stool/chair. Q opens their contextual menus. Use F, Q, Escape/backtick or the fixed top-right Finish/Stand up button to exit the action. Seated actions do not advance time or pay rewards. Other movement and shortcuts are locked during the short furniture action; scene rendering continues with a dedicated camera. Backgrounding pauses the animation. Saves always record a safe standing anchor, not the temporary position on the bed or chair. Reloading does not resume the animation.
+- Added four emotes under G/Express: Stretch, Yawn, Hands on hips, Little dance. A completed sleep/nap triggers a waking stretch when an anime model is loaded. Existing facial expression, gait and animation-recovery systems remain in place. Furniture posing uses VRM bones when supported; fallback avatars have simplified poses (GLB models retain their existing idle clip while the root lies/sits). No new story, environment or dating mechanics.
+- Backup: `borrowed-lives-backup-v0.40.4`. Game commit: `ad5b08c77ccb4a760bb35cf485a5ce31f6265305`. Three scripts compiled; ten isolated furniture timeline and input-gating tests passed. Full WebGL pose alignment, bed/clothing clipping, sleep reward integration, iPad touchscreen/keyboard and live Pages deployment remain unverified. Procedural animations are not motion-captured clips.
