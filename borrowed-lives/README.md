@@ -24,13 +24,13 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.32 (Fluid). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.33 (Motor City). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: ten districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
 - Body swapping preserves each identity's independent life state. Do not reduce this to a cosmetic skin switch. Provide the player control over interaction mode and movement style. Keep relationships consensual and independent of character gender.
 - Walking and running with smooth or direct movement response, analog dead zone and speed-based animations; adjustable third-person camera distance and look sensitivity, outdoor camera obstruction handling, first-person/portrait views, touch joystick and keyboard input. Resident taps can open an explicit interaction menu, talk or swap; indoor companion navigation routes around obstacles.
-- Public and personal cars, AI traffic, parking, collision, gridlock recovery, paint, tuning, courier/taxi jobs, driving cameras and time trials.
+- Public and personal cars, AI traffic, parking, gridlock recovery, paint, tuning, courier/taxi jobs, driving cameras and time trials. v0.33 adds GTA III-inspired arcade momentum, rotated vehicle/building collision bounds, front/rear/side deformation of car bodies, damaged lights and bumpers, visible condition, reduced performance as damage accumulates, and paid repairs. Public and owned vehicle damage persists in the save. Car assets remain lightweight procedural geometry.
 - Careers and work challenges; bank accounts, purchases, investments, business upgrades, housing styles and furnishings, reputation, weekly goals and achievements.
 - Friendships, gifts, dialogue, dating, partners, scheduled meetups, messages, favors and one walking companion who can follow into public interiors and share activities.
 - Fishing, cooking, gardening, music, arcade challenges, souvenirs and photography; individual progression and daily rewards.
@@ -69,7 +69,7 @@ Suggested priorities, to be adjusted after owner feedback and actual playtests:
 5. Commit the update with a descriptive message and bump the visible version. Keep this README's feature baseline and current phase accurate.
 6. Report the exact committed version, tests actually performed, known limitations and rollback route. Do not claim GitHub Pages deployment, performance or live playtesting unless verified.
 
-Existing recovery builds: `borrowed-lives-v020/` and `borrowed-lives-recovery/` (v0.13). The in-game recovery and save tools should remain accessible. Backup branches preserve source versions (including v0.30 and v0.31); a branch alone is not necessarily a separately deployed playable page. If introducing a new playable recovery build, keep it outside the current service worker scope and provide a route back.
+Existing recovery builds: `borrowed-lives-v020/` and `borrowed-lives-recovery/` (v0.13). The in-game recovery and save tools should remain accessible. Backup branches preserve source versions (including v0.30, v0.31 and v0.32); a branch alone is not necessarily a separately deployed playable page. If introducing a new playable recovery build, keep it outside the current service worker scope and provide a route back.
 
 ## Instructions for a new chat / coding assistant
 
@@ -81,7 +81,16 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.32 — Fluid**.
+- Last documented build: **v0.33 — Motor City**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.31 — Together.
+- Previous release: v0.32 — Fluid.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
+
+## Release notes — v0.33 Motor City
+
+- Gameplay/mechanics phase only; no narrative additions.
+- Improved vehicle details with body-coloured bumpers, grilles, trim and plates; directional mesh dents and lights that darken when sufficiently damaged.
+- Arcade handling with momentum, lateral grip, braking, wet-road traction, visible body lean and pitch. Oriented-box collision detection, small movement substeps, collision bounce and limited displacement of parked cars.
+- Persistent front, rear, left and right damage for public and personal vehicles. Condition affects acceleration and top speed. Repair via **More → Vehicle condition & repairs**, keyboard **Z**, or personal garage. Repairs restore geometry and lights.
+- v0.32 source backup: `borrowed-lives-backup-v0.32`. Existing playable v0.20 recovery remains available.
+- Verification: three JavaScript scripts compiled and ten isolated tests passed covering damage defaults and limits, direction, collision separation/overlap/rotation and velocity response. Full browser gameplay, actual iPad FPS, appearance and live GitHub Pages deployment remain unverified. This is simplified arcade physics, not a full soft-body or rigid-body physics engine; AI vehicles continue to follow their routes.
