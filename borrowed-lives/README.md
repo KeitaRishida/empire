@@ -1,0 +1,87 @@
+# Borrowed Lives
+
+**An anime-inspired, open-world body-swapping life simulator for iPad and the web.**
+
+[Play the current build](https://keitarishida.github.io/empire/borrowed-lives/) · [v0.20 recovery build](https://keitarishida.github.io/empire/borrowed-lives-v020/)
+
+## Project vision
+
+Borrowed Lives is a free-roaming, single-player life simulation set in the fictional city of Lumen. The central fantasy is that the player can become another resident and experience their life: their appearance, movement style, occupation, finances, friendships, talents, home and daily routine. The city continues to function around the player. There is no forced deadline to return to an original identity, and no prescribed gender or romantic preference.
+
+The intended feel combines the freedom, driving and streaming-world techniques of GTA Vice City, the everyday routines and relationships of The Sims, and the stylized anime aesthetic of games such as Genshin Impact. These are design inspirations, not requests to copy proprietary assets, characters or maps. The game should be enjoyable as a sandbox even if the player never engages with a story.
+
+The original target is an iPad Pro 12.9-inch with M2, played in Safari or as an Add to Home Screen web app, with both touchscreen and physical keyboard controls. It should also work on other capable browsers. Prioritize fluidity, responsiveness, battery/memory limits and reliability over AAA-level visual complexity.
+
+## Binding development priorities
+
+The owner explicitly chose this order:
+
+1. **Gameplay and mechanics FIRST (current phase).** Polish walking/running, feminine and masculine motion styles with an override independent of the avatar's appearance, camera, driving, collision, pedestrian navigation, indoor/outdoor transitions, NPC autonomy, physical interaction, social systems, meaningful economy, hobby minigames, controls, save integrity and bugs. Prefer making existing systems deeper and more reliable over adding shallow menu features.
+2. **Environment SECOND.** Only once the owner considers gameplay and mechanics sufficiently polished, work on architecture, distinctive neighborhoods, building interiors, character variety, vegetation, lighting, textures, weather visuals, world density and aesthetic quality. Aim for an anime-inspired, less boxy city with near/far LOD, streaming, instanced geometry and shared textures rather than heavy assets.
+3. **Story LAST.** Do not add or extend story arcs, scripted narrative, chapters or lore during phases 1 and 2. Keep the existing optional stories functional. Start story development only after the owner explicitly approves moving beyond mechanics and environment.
+
+Do not silently advance to a later phase just because a new version has been released. A request like "keep updating" means continue improving the current phase. Do not create endless features at the expense of quality.
+
+## Core gameplay and current implementation
+
+The following is the feature baseline from v0.31 (Together). It is a code inventory, not a claim that every feature has been playtested:
+
+- Lumen: ten districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
+- 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
+- Body swapping preserves each identity's independent life state. Do not reduce this to a cosmetic skin switch. Provide the player control over interaction mode and movement style. Keep relationships consensual and independent of character gender.
+- Walking, running, third-person/first-person/portrait cameras, touch joystick, keyboard input and on-screen dialogue bubbles.
+- Public and personal cars, AI traffic, parking, collision, gridlock recovery, paint, tuning, courier/taxi jobs, driving cameras and time trials.
+- Careers and work challenges; bank accounts, purchases, investments, business upgrades, housing styles and furnishings, reputation, weekly goals and achievements.
+- Friendships, gifts, dialogue, dating, partners, scheduled meetups, messages, favors and one walking companion who can follow into public interiors and share activities.
+- Fishing, cooking, gardening, music, arcade challenges, souvenirs and photography; individual progression and daily rewards.
+- Optional existing identity chapters, Six Echoes and Second Observer narrative content. **Freeze story development for now.**
+- Graphics modes: anime, anime performance and classic. Traffic, umbrellas and FPS display can be toggled. Preserve accessibility and recovery controls.
+
+## Next mechanics work
+
+Suggested priorities, to be adjusted after owner feedback and actual playtests:
+
+- Verify the game launches and runs on iPad, including offline/update flow, and fix startup/runtime errors before adding systems.
+- Improve motion acceleration/deceleration, foot sliding, animation transitions, camera clipping, touch/keyboard precision and intentional resident selection.
+- Improve companion and NPC navigation around people and furniture, with natural idle activities, less clustering and stuck recovery; NPCs should live a believable life, not stand outside buildings in rain.
+- Make driving physics and traffic feel consistent, with safe parking and reliable collision/controls.
+- Make activities physically meaningful and rewarding; improve existing minigames, jobs and economy balance.
+- Audit saving, identity swaps, room transitions, background pause, old-save migration, memory usage and frame rate.
+- Only after these are solid, discuss the environment phase with the owner.
+
+## Technical layout
+
+- Repository: `keitarishida/empire`. It also hosts a separate business simulator; do not modify that game for Borrowed Lives requests.
+- Primary game: `borrowed-lives/index.html` (HTML/CSS/JavaScript with Three.js and VRM character assets). Inspect the latest file before changing it; code and version evolve.
+- PWA/offline support: inspect `borrowed-lives/sw.js`, manifest and asset paths when changing caching or deployment. Avoid breaking relative URLs and service-worker scope.
+- Live release: GitHub Pages at `https://keitarishida.github.io/empire/borrowed-lives/`.
+- Save key: `borrowed-lives-v1` in localStorage. Keep old saves compatible by normalizing new fields; do not clear existing progress.
+- Pre-rollback save snapshot: `bl-pre-recovery-save`. Older builds may discard new fields when saving. Preserve/export newer progress before downgrading.
+- The game pauses core gameplay while hidden. Avoid running timers, simulation or input in the background. Keep expensive rendering and navigation work bounded.
+- Use low-overhead geometry, shared materials, texture reuse, bounded detailed avatar loading, and distance-based update rates. Avoid introducing heavy dependencies without a clear benefit.
+
+## Update and recovery workflow
+
+1. Fetch the current main game and this README; verify the actual version in source instead of relying on an old chat.
+2. Create a backup branch named `borrowed-lives-backup-vX.YY` before a material release. Do not overwrite an existing known-good backup.
+3. Make focused edits, keeping unrelated games, story content and save data intact.
+4. Compile JavaScript for syntax checks and test changed logic, including edge cases and migration. Prefer actual browser/iPad playtesting when available. Syntax tests alone do not prove the game loads.
+5. Commit the update with a descriptive message and bump the visible version. Keep this README's feature baseline and current phase accurate.
+6. Report the exact committed version, tests actually performed, known limitations and rollback route. Do not claim GitHub Pages deployment, performance or live playtesting unless verified.
+
+Existing recovery builds: `borrowed-lives-v020/` and `borrowed-lives-recovery/` (v0.13). The in-game recovery and save tools should remain accessible. Backup branches preserve source versions (including v0.30 and v0.31); a branch alone is not necessarily a separately deployed playable page. If introducing a new playable recovery build, keep it outside the current service worker scope and provide a route back.
+
+## Instructions for a new chat / coding assistant
+
+Read this document and the latest source, then inspect the repository's current state. Continue with the **gameplay and mechanics phase**, not the story or environment phase, unless the owner explicitly changes the order. The owner prefers the assistant to make reasonable design decisions and implement improvements directly in GitHub, while keeping a reliable rollback option. Do not just propose changes when asked to build them. Be explicit about what was actually committed, tested and not verified.
+
+A useful prompt in a new chat:
+
+> Read `keitarishida/empire/borrowed-lives/README.md` and the latest game source. Continue developing Borrowed Lives according to the README. Preserve the current build, improve mechanics first, and do not extend the story until I approve the story phase.
+
+## Development status
+
+- Last documented build: **v0.31 — Together**.
+- Current phase: **1 — Gameplay and mechanics**.
+- Previous release: v0.30 — Living Lumen.
+- Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
