@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.33 (Motor City). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.34 (Grip). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: ten districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -69,7 +69,7 @@ Suggested priorities, to be adjusted after owner feedback and actual playtests:
 5. Commit the update with a descriptive message and bump the visible version. Keep this README's feature baseline and current phase accurate.
 6. Report the exact committed version, tests actually performed, known limitations and rollback route. Do not claim GitHub Pages deployment, performance or live playtesting unless verified.
 
-Existing recovery builds: `borrowed-lives-v020/` and `borrowed-lives-recovery/` (v0.13). The in-game recovery and save tools should remain accessible. Backup branches preserve source versions (including v0.30, v0.31 and v0.32); a branch alone is not necessarily a separately deployed playable page. If introducing a new playable recovery build, keep it outside the current service worker scope and provide a route back.
+Existing recovery builds: `borrowed-lives-v020/` and `borrowed-lives-recovery/` (v0.13). The in-game recovery and save tools should remain accessible. Backup branches preserve source versions (including v0.30, v0.31, v0.32 and v0.33); a branch alone is not necessarily a separately deployed playable page. If introducing a new playable recovery build, keep it outside the current service worker scope and provide a route back.
 
 ## Instructions for a new chat / coding assistant
 
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.33 — Motor City**.
+- Last documented build: **v0.34 — Grip**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.32 — Fluid.
+- Previous release: v0.33 — Motor City.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -94,3 +94,12 @@ A useful prompt in a new chat:
 - Persistent front, rear, left and right damage for public and personal vehicles. Condition affects acceleration and top speed. Repair via **More → Vehicle condition & repairs**, keyboard **Z**, or personal garage. Repairs restore geometry and lights.
 - v0.32 source backup: `borrowed-lives-backup-v0.32`. Existing playable v0.20 recovery remains available.
 - Verification: three JavaScript scripts compiled and ten isolated tests passed covering damage defaults and limits, direction, collision separation/overlap/rotation and velocity response. Full browser gameplay, actual iPad FPS, appearance and live GitHub Pages deployment remain unverified. This is simplified arcade physics, not a full soft-body or rigid-body physics engine; AI vehicles continue to follow their routes.
+
+## Release notes — v0.34 Grip
+
+- Mechanics phase; no changes to story content.
+- Handbrake turns with Shift or the touch Drift button, reduced lateral grip and sharper yaw, bounded skid marks, and brief camera impact feedback.
+- Improved handling of overlapping collision bounds; safe vehicle recovery in More → Recover stuck vehicle (stop first). Recovery preserves damage and cancels the active driving contract.
+- Driving jobs now check total vehicle speed including lateral slip before completing. Personal car damage is saved even when a parked personal vehicle is struck, and disposed private car shell geometry reduces resource retention.
+- Backup branch: `borrowed-lives-backup-v0.33`. Existing playable v0.20 and v0.13 recovery remain available.
+- Validation: all three JavaScript scripts compiled; eight isolated tests passed for acceleration, braking, lateral grip, handbrake yaw, wet grip, damage-related power, reverse steering and recovery candidate bounds. Actual rendered gameplay, handling feel, recovery integration and iPad frame rate remain unverified; live Pages deployment has not been confirmed.
