@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.50.7 (Custom Garage). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.50.8 (Menu Revamp). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, three-room private apartment interiors and identity-specific households, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 54 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,7 +81,7 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.50.7 — Custom Garage**.
+- Last documented build: **v0.50.8 — Menu Revamp**.
 - Current phase: **1 — Gameplay and mechanics**.
 - Previous release: v0.40.11 — Home Life.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
@@ -345,3 +345,9 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 
 - Most Wanted-inspired personal-car customization: 15 categories, 51 non-stock selections, including spoilers, hoods, roof scoops, rims, body kits, exhaust trim, vinyls, underglow, engine/motor, transmission, induction, tires, brakes, suspension and nitro. Existing paint and legacy tuning retained. Lightweight procedural attachments; roofless cars cannot take roof scoops and vans cannot take hood mods. No imported assets. Preview using existing renderer and rotate button. Purchased parts owned per identity and can be reinstalled free; old saves default to stock, existing tuning preserved. Changes appear when calling or retrieving car. Performance changes affect arcade physics; EV upgrades represent drive gearing/power controller and boost, not literal combustion nitrous. Hold X while accelerating or touch N2O to boost; X still companions on foot. 3/5/8 second tanks recharge slowly when not boosting, brake prevents activation. Charge is per spawned vehicle, not a persistent consumable. GPS and AI preserved.
 - Three HTML scripts compiled; 10 isolated catalog/transaction/migration/stats/nitro/control checks passed. Actual WebGL rendering, fit on all shells, handling and iPad playtesting not verified. Backup borrowed-lives-backup-v0.50.6.
+
+
+## v0.50.8 — Menu Revamp
+
+- Owner requested clean categorized phone and settings instead of long mixed lists. Phone P: Social, My identity, City & travel, Money & ownership, Goals & stories, Settings & help. Settings: AI, Graphics & world, Controls & camera, Navigation, Vehicles, Updates & storage, Character assets. Life, money/ownership, Living Lumen, explore/progress and home activity hubs also split into categories with two-column responsive category cards, submenus and Back/Close. Original item handlers and disabled conditions retained; single-item categories open directly, deeper legacy back links may return to their original hub. All keyboard bindings and spatial keyboard menu navigation retained. Contacts sorted alphabetically and paginated 12 per page; map still clickable but long destination list moved to paginated Browse destinations. Existing garage categories unchanged. No save schema or game mechanics changes.
+- 3 scripts compiled; 9 isolated structural/menu coverage and pagination checks passed. Actual iPad layout, keyboard focus and touch behavior not directly playtested. Backup borrowed-lives-backup-v0.50.7.
