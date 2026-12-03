@@ -24,10 +24,10 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.40.9 (Waypoint Control). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.40.10 (City Variety). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
-- 42 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
+- 54 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
 - Body swapping preserves each identity's independent life state. Do not reduce this to a cosmetic skin switch. Provide the player control over interaction mode and movement style. Keep relationships consensual and independent of character gender.
 - Walking and running with smooth or direct movement response, analog dead zone and speed-based animations; adjustable third-person camera distance and look sensitivity, outdoor camera obstruction handling, first-person/portrait views, touch joystick and keyboard input. Resident taps can open an explicit interaction menu, talk or swap; indoor companion navigation routes around obstacles.
 - Public and personal cars, AI traffic, parking, gridlock recovery, paint, tuning, courier/taxi jobs, driving cameras and time trials. v0.33 adds GTA III-inspired arcade momentum, rotated vehicle/building collision bounds, front/rear/side deformation of car bodies, damaged lights and bumpers, visible condition, reduced performance as damage accumulates, and paid repairs. Public and owned vehicle damage persists in the save. Car assets remain lightweight procedural geometry.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.40.9 — Waypoint Control**.
+- Last documented build: **v0.40.10 — City Variety**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.40.8 — Living Interiors.
+- Previous release: v0.40.9 — Waypoint Control.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -273,3 +273,12 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - Owner reported being unable to remove a Find a person waypoint. Press **U** during gameplay to clear all manually selected resident, destination and mystery tracking. The top of the M/Map menu now shows current personal tracking and a Clear all waypoints action; the pause menu and More/Navigation also expose it. Selecting an already marked ordinary venue offers Remove waypoint. HUD and minimap are refreshed immediately.
 - A saved Objective guidance ON/OFF option in the map and navigation menus hides automatic identity-story, project and chapter guidance without deleting progress. Active delivery/taxi and appointment markers are deliberately retained. Personal waypoints may still be set with guidance off. No story or gameplay expansion.
 - Backup: `borrowed-lives-backup-v0.40.8`. Game commit: `c00ecfabd19620973392bd9efd2882e71c1fb8d9`. Three scripts compiled; four isolated clearing-state checks passed. Integrated iPad behaviour and Pages deployment remain unverified.
+
+
+## Release notes — v0.40.10 City Variety
+
+- Owner requested more vehicle types, character models and interiors. This is a focused mechanics/environment expansion; no new story arcs or unrelated game edits.
+- Eight added drivable and purchasable models (14 total): Crescent Executive sedan, Orchard Touring wagon, Copper Ranger pickup, Eastport Parcel delivery van, Coral Breeze roadster, Nova Veloce hypercar, Northgate Trail off-road SUV and Petal City EV microcar. Each has its own lofted shell profile, stats, price and proportions; pickup bed, roadster seats, hypercar wing, off-road roof rack and van cargo panels add silhouette details. Public parking has eight additional slots, and the traffic fleet uses the expanded catalog. Existing damage, paint, tuning, repair, garage, taxi and courier systems are reused. Original 20 public parking slots and six vehicle model indices retain their mapping, including stored public vehicles. These remain arcade four-wheel vehicles, not motorbikes or a full rigid-body engine.
+- Twelve appended named residents (54 total), with jobs, schedules and independent life state; existing resident indices are preserved. Twelve selectable anime appearance variants reuse the existing twelve VRM meshes and cached model buffers with hair/clothing material tint presets. These are colour-styled appearances, not twelve newly imported mesh assets; material naming/texture differences may limit the visual effect. Detailed avatar loading cap remains 12. Original resident defaults remain unchanged.
+- Eight enterable venue definitions: Lumen Public Library, Eastport Courier Depot, Moonrise Music School, Orchard Art Museum, Northgate College, Coral Bay Hotel Lobby, Velvet Tea Lounge, Lantern Noodle House. The four added room templates (music, gallery, classroom and lounge) have furnishings, collision footprints, walkable approach positions and existing activity station types. New locations use unassigned streamed buildings with a nearest available fallback. Venue activities and NPC schedules reuse the existing simulation. No seamless physical elevator system or custom performance animations.
+- Backup: `borrowed-lives-backup-v0.40.9`. Validation: three executable scripts syntax-compiled, import map parsed; isolated checks for old/new slot mappings, catalog/price alignment, unique vehicle names, positive dimensions and ordered loft rings, roster and variant counts, cache cap/save key and garage mapping passed. No actual browser/WebGL/iPad test or live Pages deployment confirmation; appearance tinting, exact parking placement, venue registration and NPC room navigation require device playtesting. No external asset downloads added.
