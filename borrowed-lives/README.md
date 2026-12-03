@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.50 (Living Minds). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.50.1 (Living Minds). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, three-room private apartment interiors and identity-specific households, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 54 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,7 +81,7 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.50 — Living Minds**.
+- Last documented build: **v0.50.1 — Living Minds**.
 - Current phase: **1 — Gameplay and mechanics**.
 - Previous release: v0.40.11 — Home Life.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
@@ -301,3 +301,11 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - Optional shared on-device model: [HuggingFaceTB/SmolLM2-360M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct) (Apache-2.0), q4 ONNX weights (~388 MB), [Transformers.js 3.8.1](https://huggingface.co/docs/transformers.js/v3.8.1/index). Explicit opt-in via More → Local AI → Enable & test local model. A separate module worker downloads weights/runtime, uses WebGPU when available or WASM otherwise; CPU can be selected manually. No remote inference API, API key or chat text upload in the authored implementation. The worker is terminated on leaving the modal, cancellation, timeout or backgrounding; weights are browser-cached where available, and the service worker caches the pinned runtime and worker file. Offline availability depends on browser caching, quota and runtime behavior; model loading and real inference have NOT been tested on device. Default is clearly labeled Lite scripted fallback, which is also used on local inference failure. The model is not bundled with the initial game download.
 - Prompt supplies NPC name, occupation, personality, background, speaker identity, real relationship/interest, mood, time, place, current activity and recent dialogue. Family members have strictly familial prompt context. A canonical pair key retains both directions of city-resident chats across body swaps; each family's memory is isolated to its owner and relative ID. Save/export includes up to 96 active pairs and 16 messages per pair (360 characters each); only six recent messages enter a prompt. Oldest pairs/turns age out. Explicit per-pair/all-history deletion available. This is bounded recent dialogue, not unlimited memory or fine-tuning. Dialogue is rendered as plain text, never executed. The engine owns all actual game transactions/romance/appointments; a deterministic daily social reward uses the existing chat limit. The small model may hallucinate, repeat itself or misunderstand relationships; its output is not authoritative game state.
 - Backup: `borrowed-lives-backup-v0.40.11`. Validation: three executable HTML scripts, the model worker and service worker compiled; import map parsed. 12 isolated tests passed for pair scope, reversed identity access, family scope, migration, bounded memory, prompt context, fallback recall/boundaries, output cleanup and integration anchors. No real browser, WebGPU/WASM inference, offline installation, latency, iPad memory, actual generated dialogue quality or Pages deployment test performed. Keep Lite mode and ordinary dialogue available for recovery.
+
+
+## v0.50.1 — Living Minds compatibility and roleplay
+
+- User reported first setup took a long time and actual iPad chat fell back after "Range consisting of offset and length are out of bounds". Root cause not proven. Updated the pinned Transformers.js runtime to 4.3.2 (4.3 release notes advertise Safari 26+ WebGPU support); removed the custom WASM path override. Default Apple mobile compatibility uses WASM, while experimental WebGPU tries WASM in a fresh worker on setup failure. Same SmolLM2 model and q4 weights. Worker reports failure stage. Actual browser inference still unverified.
+- Setup runs while the visible game is playable with a clickable status indicator, cancels explicitly, and no longer gets destroyed by ordinary menu close. Keep the model warm for three idle minutes, then release memory; cached weights may avoid downloading again. If app hides, cancel/release, resume setup manually using available cache; no promise of OS background execution. Draft retained during setup; retry Send once ready. Local worker failure remains clearly labelled Lite. Existing saves and memories preserved.
+- First-person character roleplay with occupation, personality, biography, location, speaker identity, relationship-specific conversational style and four recent dialogue messages. Encourage natural reactions, personal opinions and boundaries rather than assistant-style responses. Reject common AI self-reference; Lite recognizes affectionate greetings and avoids repetitive generic assistant lines. Roleplay fidelity is not guaranteed with a 360M model. No generated text executes game actions.
+- Compiled three HTML scripts, worker and SW. 8 isolated prompt/device-selection and mocked worker tests passed. Real iPad/WebGPU/CPU speed, memory, cache persistence and live deployment not verified. Backup: borrowed-lives-backup-v0.50.
