@@ -24,9 +24,9 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.40.10 (City Variety). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.40.11 (Home Life). It is a code inventory, not a claim that every feature has been playtested:
 
-- Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, apartment interiors, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
+- Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, three-room private apartment interiors and identity-specific households, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 54 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
 - Body swapping preserves each identity's independent life state. Do not reduce this to a cosmetic skin switch. Provide the player control over interaction mode and movement style. Keep relationships consensual and independent of character gender.
 - Walking and running with smooth or direct movement response, analog dead zone and speed-based animations; adjustable third-person camera distance and look sensitivity, outdoor camera obstruction handling, first-person/portrait views, touch joystick and keyboard input. Resident taps can open an explicit interaction menu, talk or swap; indoor companion navigation routes around obstacles.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.40.10 — City Variety**.
+- Last documented build: **v0.40.11 — Home Life**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.40.9 — Waypoint Control.
+- Previous release: v0.40.10 — City Variety.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -282,3 +282,12 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - Twelve appended named residents (54 total), with jobs, schedules and independent life state; existing resident indices are preserved. Twelve selectable anime appearance variants reuse the existing twelve VRM meshes and cached model buffers with hair/clothing material tint presets. These are colour-styled appearances, not twelve newly imported mesh assets; material naming/texture differences may limit the visual effect. Detailed avatar loading cap remains 12. Original resident defaults remain unchanged.
 - Eight enterable venue definitions: Lumen Public Library, Eastport Courier Depot, Moonrise Music School, Orchard Art Museum, Northgate College, Coral Bay Hotel Lobby, Velvet Tea Lounge, Lantern Noodle House. The four added room templates (music, gallery, classroom and lounge) have furnishings, collision footprints, walkable approach positions and existing activity station types. New locations use unassigned streamed buildings with a nearest available fallback. Venue activities and NPC schedules reuse the existing simulation. No seamless physical elevator system or custom performance animations.
 - Backup: `borrowed-lives-backup-v0.40.9`. Validation: three executable scripts syntax-compiled, import map parsed; isolated checks for old/new slot mappings, catalog/price alignment, unique vehicle names, positive dimensions and ordered loft rings, roster and variant counts, cache cap/save key and garage mapping passed. No actual browser/WebGL/iPad test or live Pages deployment confirmation; appearance tinting, exact parking placement, venue registration and NPC room navigation require device playtesting. No external asset downloads added.
+
+
+## Release notes — v0.40.11 Home Life
+
+- Owner requested apartment interiors and different household members for each character. Each identity now has a stable original household (including some who live alone); deterministic profiles define mother, father and adult older/younger siblings with names, ages, presence schedules and a weekly day off. Across the 54 playable residents there are 85 household-member records, 14 solo households, and up to four relatives in a household. Relatives are separate home-only NPCs, not new playable city residents; they do not participate in dating, swaps or the city job simulation. Purchased residences are private and relatives stay at the original home. Household bond, daily chat and shared-meal limits persist independently of other identities.
+- H/Home enters a living room and kitchen with stove, sink, fridge, cabinets, dining table, sofa, TV and bookshelf. A room transition menu at the front doorway (F/Interact or Q/Activities), or Home activities → Rooms & exits, connects the bedroom and bathroom. Bathroom contains a tub, sink, mirror, toilet, storage and a shower/refresh activity. The bedroom retains its original furniture interaction anchors, sleep and vanity animations. Nine colour themes, property accent colours and mirrored living-room layouts vary the shared templates by identity. This is a three-room teleport transition system, not 54 independently handcrafted floor plans or seamless doors.
+- Family NPCs are visible in the living room while home; they reserve furniture stations, walk around obstacles, and use existing eat/drink/read/watch/counter animations. Talk with T or tap a nearby relative, catch up or share a meal for a limited daily mood/relationship benefit. Relatives are represented as away/resting outside their home hours, not actually simulated in city streets or other private bedrooms. Up to two family VRM appearances reuse the existing cached rigs and share the global detailed-avatar cap; other relatives use lightweight procedural fallback avatars. No external assets or new story content.
+- Existing 54 resident indices, car catalogue, controls and save key preserved. Old saves with a private-home interior but no room field restore to the bedroom; new saves record the selected room. Family data is normalized separately. Backup: `borrowed-lives-backup-v0.40.10`.
+- Verification: three scripts syntax-compiled, import map parsed; isolated household diversity, unique ID, schedule and presence windows, day-off, bond migration, room migration, save and cap checks passed; mock geometry confirmed all 12 mirrored living-room station approaches plus room entry/door positions are statically walkable. No full WebGL/iPad run or live Pages verification; exact character appearance, seating alignment, dynamic pathing and frame rate remain unverified.
