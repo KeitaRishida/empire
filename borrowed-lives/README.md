@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.50.3 (Living Minds). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.50.4 (Living Minds). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, three-room private apartment interiors and identity-specific households, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 54 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,7 +81,7 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.50.3 — Living Minds**.
+- Last documented build: **v0.50.4 — Living Minds**.
 - Current phase: **1 — Gameplay and mechanics**.
 - Previous release: v0.40.11 — Home Life.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
@@ -320,3 +320,9 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 ## v0.50.3 — Optional dialogue models
 
 - Choose SmolLM2 360M (existing default), Qwen2.5 0.5B Instruct or experimental 1.5B Instruct, using q4 ONNX weights. No forced downloads; only one worker/model active at a time. Lower sampling temperature, more generation headroom, trim incomplete trailing clauses, recognize compliments in Lite. Stronger models may be slower or exceed iPad browser memory. Actual inference and dialogue quality unverified. App-switch recovery from v0.50.2 retained. Three HTML scripts, worker and SW compiled; isolated incomplete-reply cleanup test passed.
+
+
+## v0.50.4 — In-character dialogue hygiene
+
+- Owner screenshots from v0.50.2 showed Hikari producing narrator instructions, cat persona and AI training discussion. Condense role instruction, explicitly establish human character, feed recent valid alternating user/assistant turns rather than transcript text in system prompt. Exclude scripted and recognized meta-leak replies from generation context without deleting saved history. Detect common meta leakage, remove stage directions, retain at most two complete spoken sentences; retry once with fresh context. Does not guarantee semantic coherence, and valid dialogue can sometimes be rejected. Model name shown in ready/reply status. Qwen model selection from v0.50.3 preserved, no automatic large download.
+- Three HTML scripts compiled; eight isolated checks passed including actual screenshot excerpts, speaker protection, history exclusion, pair isolation and retry context. Real inference quality and deployment unverified.
