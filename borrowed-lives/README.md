@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.40.11 (Home Life). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.50 (Living Minds). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, three-room private apartment interiors and identity-specific households, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 54 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,9 +81,9 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.40.11 — Home Life**.
+- Last documented build: **v0.50 — Living Minds**.
 - Current phase: **1 — Gameplay and mechanics**.
-- Previous release: v0.40.10 — City Variety.
+- Previous release: v0.40.11 — Home Life.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
@@ -293,3 +293,11 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - Verification: three scripts syntax-compiled, import map parsed; isolated household diversity, unique ID, schedule and presence windows, day-off, bond migration, room migration, save and cap checks passed; mock geometry confirmed all 12 mirrored living-room station approaches plus room entry/door positions are statically walkable. No full WebGL/iPad run or live Pages verification; exact character appearance, seating alignment, dynamic pathing and frame rate remain unverified.
 
 - Same-release follow-up: room-specific HUD hints, clear held activity props when changing rooms/leaving home, and bound new household route planning to one search per frame with a retry cooldown. All three scripts recompiled after these safeguards.
+
+
+## Release notes — v0.50 Living Minds (experimental)
+
+- Owner requested genuinely local free-text AI dialogue personalized to each resident, current playable identity and relationship. Added a Free-text conversation option to the in-world speech bubble, resident tap menu and home-family conversation menu. Text entry supports Enter to send and Shift+Enter for a new line; ordinary keyboard navigation, dialogue, dating, tasks and swap controls remain. The city and renderer pause while the conversation panel is open. On returning to ordinary dialogue, a simple text-based facial/gesture reaction is applied when supported. No new story arcs.
+- Optional shared on-device model: [HuggingFaceTB/SmolLM2-360M-Instruct](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct) (Apache-2.0), q4 ONNX weights (~388 MB), [Transformers.js 3.8.1](https://huggingface.co/docs/transformers.js/v3.8.1/index). Explicit opt-in via More → Local AI → Enable & test local model. A separate module worker downloads weights/runtime, uses WebGPU when available or WASM otherwise; CPU can be selected manually. No remote inference API, API key or chat text upload in the authored implementation. The worker is terminated on leaving the modal, cancellation, timeout or backgrounding; weights are browser-cached where available, and the service worker caches the pinned runtime and worker file. Offline availability depends on browser caching, quota and runtime behavior; model loading and real inference have NOT been tested on device. Default is clearly labeled Lite scripted fallback, which is also used on local inference failure. The model is not bundled with the initial game download.
+- Prompt supplies NPC name, occupation, personality, background, speaker identity, real relationship/interest, mood, time, place, current activity and recent dialogue. Family members have strictly familial prompt context. A canonical pair key retains both directions of city-resident chats across body swaps; each family's memory is isolated to its owner and relative ID. Save/export includes up to 96 active pairs and 16 messages per pair (360 characters each); only six recent messages enter a prompt. Oldest pairs/turns age out. Explicit per-pair/all-history deletion available. This is bounded recent dialogue, not unlimited memory or fine-tuning. Dialogue is rendered as plain text, never executed. The engine owns all actual game transactions/romance/appointments; a deterministic daily social reward uses the existing chat limit. The small model may hallucinate, repeat itself or misunderstand relationships; its output is not authoritative game state.
+- Backup: `borrowed-lives-backup-v0.40.11`. Validation: three executable HTML scripts, the model worker and service worker compiled; import map parsed. 12 isolated tests passed for pair scope, reversed identity access, family scope, migration, bounded memory, prompt context, fallback recall/boundaries, output cleanup and integration anchors. No real browser, WebGPU/WASM inference, offline installation, latency, iPad memory, actual generated dialogue quality or Pages deployment test performed. Keep Lite mode and ordinary dialogue available for recovery.
