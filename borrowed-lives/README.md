@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.50.6 (Navigation). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.50.7 (Custom Garage). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, three-room private apartment interiors and identity-specific households, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 54 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,7 +81,7 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.50.6 — Navigation**.
+- Last documented build: **v0.50.7 — Custom Garage**.
 - Current phase: **1 — Gameplay and mechanics**.
 - Previous release: v0.40.11 — Home Life.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
@@ -339,3 +339,9 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - GTA-inspired larger north-up radar with N, white body/vehicle-facing arrow, wider range while driving, green GPS route/target and distance. M → choose venue → Set GPS waypoint. GPS also prioritizes active job then tracked resident if no explicit place waypoint. Walking reuses existing navigation grid; driving uses static road-grid intersections, with collision-checked connectors and periodic recalculation. Approximate road guidance, not a lane-level routing engine; when no route exists only the destination diamond is shown. Destination distance is straight-line, not route length. Existing story markers and U clear remain.
 - Fix setup restart: visibility changes no longer deliberately terminate an active model download/initialization; pause its watchdog while hidden and rearm on return. OS can still suspend or evict the page, and interrupted partial files may need redownload. Reuse ready worker when compatible, extend idle retention to five minutes, load-only setup avoids generating a test reply. First chat can still require warmup. No changes to model weights, cache format or actual network throughput.
 - Three scripts compiled; five isolated checks (road route/no-route, compass, load-only setup, mock visibility retention) passed. Real iPad switching, layout, navigation and loading speeds not verified. Backup borrowed-lives-backup-v0.50.5.
+
+
+## v0.50.7 — Custom Garage
+
+- Most Wanted-inspired personal-car customization: 15 categories, 51 non-stock selections, including spoilers, hoods, roof scoops, rims, body kits, exhaust trim, vinyls, underglow, engine/motor, transmission, induction, tires, brakes, suspension and nitro. Existing paint and legacy tuning retained. Lightweight procedural attachments; roofless cars cannot take roof scoops and vans cannot take hood mods. No imported assets. Preview using existing renderer and rotate button. Purchased parts owned per identity and can be reinstalled free; old saves default to stock, existing tuning preserved. Changes appear when calling or retrieving car. Performance changes affect arcade physics; EV upgrades represent drive gearing/power controller and boost, not literal combustion nitrous. Hold X while accelerating or touch N2O to boost; X still companions on foot. 3/5/8 second tanks recharge slowly when not boosting, brake prevents activation. Charge is per spawned vehicle, not a persistent consumable. GPS and AI preserved.
+- Three HTML scripts compiled; 10 isolated catalog/transaction/migration/stats/nitro/control checks passed. Actual WebGL rendering, fit on all shells, handling and iPad playtesting not verified. Backup borrowed-lives-backup-v0.50.6.
