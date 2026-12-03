@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.50.8 (Menu Revamp). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.50.9 (Free Camera). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, three-room private apartment interiors and identity-specific households, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 54 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,7 +81,7 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.50.8 — Menu Revamp**.
+- Last documented build: **v0.50.9 — Free Camera**.
 - Current phase: **1 — Gameplay and mechanics**.
 - Previous release: v0.40.11 — Home Life.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
@@ -351,3 +351,9 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 
 - Owner requested clean categorized phone and settings instead of long mixed lists. Phone P: Social, My identity, City & travel, Money & ownership, Goals & stories, Settings & help. Settings: AI, Graphics & world, Controls & camera, Navigation, Vehicles, Updates & storage, Character assets. Life, money/ownership, Living Lumen, explore/progress and home activity hubs also split into categories with two-column responsive category cards, submenus and Back/Close. Original item handlers and disabled conditions retained; single-item categories open directly, deeper legacy back links may return to their original hub. All keyboard bindings and spatial keyboard menu navigation retained. Contacts sorted alphabetically and paginated 12 per page; map still clickable but long destination list moved to paginated Browse destinations. Existing garage categories unchanged. No save schema or game mechanics changes.
 - 3 scripts compiled; 9 isolated structural/menu coverage and pagination checks passed. Actual iPad layout, keyboard focus and touch behavior not directly playtested. Backup borrowed-lives-backup-v0.50.7.
+
+
+## v0.50.9 — Free Camera
+
+- Owner requested camera movement below floor level. Default free/noclip camera supports nearly 170 degrees vertical orbit (±1.48 radians), consistent touch/wheel/keyboard pitch range, true spherical orbit in walking, character and car chase views, improved first-person vertical look. No building or room camera clamps in free mode. Broad ground/floor geometry temporarily hidden during below-floor rendering, including flagged instance batches; restored after render. Some furniture or small floor decorations may still obscure the view; underside/void geometry may be visible. Character physics, navigation and collisions unchanged. Protected option and reset angle in Controls & movement. Fixed hood camera and scripted furniture cinematics retained.
+- 3 scripts compiled; 7 isolated math/geometry/structural checks passed. Real browser/iPad rendering not tested. Backup borrowed-lives-backup-v0.50.8.
