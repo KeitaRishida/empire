@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.50.2 (Living Minds). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.50.3 (Living Minds). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, three-room private apartment interiors and identity-specific households, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 54 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,7 +81,7 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.50.2 — Living Minds**.
+- Last documented build: **v0.50.3 — Living Minds**.
 - Current phase: **1 — Gameplay and mechanics**.
 - Previous release: v0.40.11 — Home Life.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
@@ -315,3 +315,8 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 
 - Preserve the chat panel and draft during visibility changes. Keep idle initialized AI worker when possible; cancel active requests without a permanent fallback and automatically restore model setup when returning if interrupted. Re-send a cancelled draft. This cannot guarantee iPadOS will retain the page/worker or execute in the background.
 - Rejected output retries once without history; invalid output no longer permanently locks the conversation into Lite. Actual device inference quality and app-switch recovery unverified. All three scripts syntax-compiled; isolated warm resume and interrupted-request resume tests passed. Backup: borrowed-lives-backup-v0.50.1.
+
+
+## v0.50.3 — Optional dialogue models
+
+- Choose SmolLM2 360M (existing default), Qwen2.5 0.5B Instruct or experimental 1.5B Instruct, using q4 ONNX weights. No forced downloads; only one worker/model active at a time. Lower sampling temperature, more generation headroom, trim incomplete trailing clauses, recognize compliments in Lite. Stronger models may be slower or exceed iPad browser memory. Actual inference and dialogue quality unverified. App-switch recovery from v0.50.2 retained. Three HTML scripts, worker and SW compiled; isolated incomplete-reply cleanup test passed.

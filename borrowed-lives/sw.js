@@ -4,7 +4,7 @@ const BASE=new URL('./',self.location.href);
 const local=p=>new URL(p,BASE).href;
 const cdn='https://cdn.jsdelivr.net/npm/three@0.160.1/';
 const vrm='https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@2.1.2/lib/three-vrm.module.js';
-const core=[local('index.html'),local('manifest.webmanifest'),local('icon.svg'),local('living-minds-v0501.js'),cdn+'build/three.module.js',cdn+'examples/jsm/loaders/GLTFLoader.js',cdn+'examples/jsm/utils/SkeletonUtils.js',cdn+'examples/jsm/utils/BufferGeometryUtils.js',vrm];
+const core=[local('index.html'),local('manifest.webmanifest'),local('icon.svg'),local('living-minds-v0503.js'),cdn+'build/three.module.js',cdn+'examples/jsm/loaders/GLTFLoader.js',cdn+'examples/jsm/utils/SkeletonUtils.js',cdn+'examples/jsm/utils/BufferGeometryUtils.js',vrm];
 const humans=['casual-man','casual-woman','business-man','business-woman','runner-woman','doctor'];
 const anime={shino:'beta/Sendagaya_Shino.vrm',shibu:'beta/Sendagaya_Shibu.vrm',vita:'beta/Vita.vrm',fumiriya:'beta/Sakurada_Fumiriya.vrm',vivi:null,victoria:null,darkness:null,hairfemale:'beta/HairSample_Female.vrm',hairmale:'beta/HairSample_Male.vrm',samplea:'stable/AvatarSample_A.vrm',sampleb:'stable/AvatarSample_B.vrm',samplec:'stable/AvatarSample_C.vrm'};
 const remoteBase='https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/';
