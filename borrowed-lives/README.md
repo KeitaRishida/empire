@@ -24,7 +24,7 @@ Do not silently advance to a later phase just because a new version has been rel
 
 ## Core gameplay and current implementation
 
-The following is the feature baseline from v0.50.10 (Motorsport). It is a code inventory, not a claim that every feature has been playtested:
+The following is the feature baseline from v0.50.11 (Rivals & Collection). It is a code inventory, not a claim that every feature has been playtested:
 
 - Lumen: sixteen districts, a streamed open world, public venues and enterable interiors, three-room private apartment interiors and identity-specific households, time/weather cycles, seasonal foliage, festivals, a map, waypoint markers and optional fast travel.
 - 54 named residents with occupations, schedules, needs, personal funds, appearance, relationship state and talents; NPCs work, eat, relax, shelter and attend events. Detailed anime VRM models load selectively; simpler fallback models and LOD help manage memory.
@@ -81,7 +81,7 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.50.10 — Motorsport**.
+- Last documented build: **v0.50.11 — Rivals & Collection**.
 - Current phase: **1 — Gameplay and mechanics**.
 - Previous release: v0.40.11 — Home Life.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
@@ -363,3 +363,10 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 
 - Mechanics-focused expansion, chosen by developer in response to broad request for more updates; story remains frozen. R opens categorized driving contracts. Select validated existing traffic circuits or three-leg sprints, fixed start per course, live checkpoint timer and GPS priority, separate personal bests and daily completion rewards per identity/course. Existing legacy trial records retained. 30-second drift challenge scores actual speed and lateral slip, combo capped at 3x and collisions penalize score. 100-point minimum for daily reward. Three-stop courier route uses safe available destinations, pays accumulated delivery fees and completion bonus (if no safe next stop, pays completed legs); cancel loses unfinished contract. No new traffic racers or scripted story. Previous saves normalized. Existing vehicle customization, nitro, camera, and controls retained.
 - 3 scripts compiled; 9 isolated course, reward, migration, drift and structural checks passed. Real browser/iPad course accessibility, drift balance, and job completion untested. Backup borrowed-lives-backup-v0.50.9.
+
+
+## v0.50.11 — Rivals & Collection
+
+- Mechanics update: each identity can own up to five personal cars, each with independent paint, damage, tuning and purchased parts. Legacy single-car saves migrate to active slot; inactive cars are stored in inventory. Buying selects the new car; switching or selling preserves other cars. One active spawned personal car and one active personal property bay; retrieve the active car before switching if stored, exit driving first. No new physical multi-car garage geometry. B → Vehicles → Personal garage → My car collection / Buy another vehicle.
+- R → Motorsport → Rival races: one-lap races on existing validated road courses, two visible lightweight route-following opponents with distinct speed profiles, acceleration and corner slowdown, live rank, finish result and per-identity wins. Rivals are non-colliding (including traffic) to avoid gridlock; not full physics or autonomous overtaking. First daily win pays 240 cr base plus talent modifier. Normal time trials, GPS and jobs retained. Race cancels on leaving car or starting other incompatible activity; opponent meshes removed. Story frozen.
+- 3 scripts compiled; 14 isolated collection, migration, route interpolation, ranking and integration checks passed. Real browser/iPad performance, car previews, race pacing and track accessibility unverified. Backup borrowed-lives-backup-v0.50.10.
