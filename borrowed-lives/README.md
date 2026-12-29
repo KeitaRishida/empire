@@ -81,10 +81,10 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.60 — Lumen Reimagined**.
+- Last documented build: **v0.61 — Material Realism**.
 - Current phase: **Authorized visual overhaul (environment)**. The owner explicitly requested a full graphics overhaul on Dec 29; this is not authorization to add story content. Resume mechanics and/or visual polish per owner feedback.
 - Previous release: v0.40.11 — Home Life.
-- Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
+- Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad has not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
 ## Release notes — v0.33 Motor City
 
@@ -388,3 +388,12 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - Restored the missing assetErrors map used by the existing model loader and diagnostic menu.
 - Validation: all three executable scripts passed JavaScript syntax checks. A browser with a test renderer (real Three.js scene graph, WebGL substituted because cloud browser GPU access is disabled) initialized the game, loaded an anime avatar, entered/exited an apartment, opened graphics settings and reloaded a saved session in Performance mode. Scene traversal found no invalid mesh positions or missing geometry/material and checked the surface shader injection. Real WebGL shader compilation, rendered appearance, iPad FPS/battery usage, full gameplay and offline mode remain unverified.
 - Backup branch: `borrowed-lives-backup-v0.50.12` (9e32d26f814833f5e4e1150b2dc6020e7ad3fafd). Existing v0.20/v0.13 playable recovery options remain accessible.
+
+
+## Release notes — v0.61 Material Realism
+
+- Twelve photographic material sets (asphalt, pavement, lawn, sand, oak, ceramic tile, carpet, plaster, brick, concrete, roof tile, marble) from Poly Haven and ambientCG, with CC0 source attribution in `assets/materials-v061/manifest.json`. Shared, versioned WebP maps: 1024px color, 512px tangent-space normals, 256px roughness; approximately 2.64 MB total on disk. No additional geometry, character models or external runtime asset dependency.
+- Adaptive uses the color/normal/roughness maps; Performance uses color maps only. The illustrated v0.60 surfaces remain selectable and also serve as loading/error fallbacks. Preserve the anime residents, lighting palette, existing game mechanics, narrative and save key. World-space UV projection and color-aware static instancing help reduce stretching and draw calls.
+- Offline downloads include the complete material pack; old cached character and game assets are retained. Source backup: `borrowed-lives-backup-v0.60`.
+- Verification: JavaScript syntax and all 36 material files checked. Browser integration with a test-only renderer confirmed texture decoding and binding to the real Three.js scene, normal/roughness maps in Adaptive, color-only Performance, illustrated fallback, home entry/exit and save preservation across mode switching. Cloud WebGL was unavailable; actual rendered appearance, sustained frame rate and thermal performance on iPad Pro M2 require hardware playtesting. The test-only renderer is not included in the release.
+

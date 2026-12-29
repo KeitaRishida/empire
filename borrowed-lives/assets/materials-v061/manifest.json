@@ -1,0 +1,158 @@
+{
+  "carpet": {
+    "provider": "ambientCG",
+    "asset": "Carpet016",
+    "url": "https://ambientcg.com/view?id=Carpet016",
+    "tileMeters": 1.7,
+    "files": {
+      "color": 105580,
+      "normal": 114418,
+      "rough": 9468
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://docs.ambientcg.com/license/"
+  },
+  "stone": {
+    "provider": "Poly Haven",
+    "asset": "concrete_pavement",
+    "url": "https://polyhaven.com/a/concrete_pavement",
+    "tileMeters": 1.8,
+    "files": {
+      "color": 217494,
+      "normal": 70028,
+      "rough": 270
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license"
+  },
+  "tile": {
+    "provider": "Poly Haven",
+    "asset": "interior_tiles",
+    "url": "https://polyhaven.com/a/interior_tiles",
+    "tileMeters": 1.9,
+    "files": {
+      "color": 77692,
+      "normal": 8178,
+      "rough": 4482
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license"
+  },
+  "sand": {
+    "provider": "Poly Haven",
+    "asset": "sand_01",
+    "url": "https://polyhaven.com/a/sand_01",
+    "tileMeters": 1.5,
+    "files": {
+      "color": 140806,
+      "normal": 90294,
+      "rough": 3620
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license"
+  },
+  "grass": {
+    "provider": "ambientCG",
+    "asset": "Grass004",
+    "url": "https://ambientcg.com/view?id=Grass004",
+    "tileMeters": 2.0,
+    "files": {
+      "color": 313552,
+      "normal": 115626,
+      "rough": 19552
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://docs.ambientcg.com/license/"
+  },
+  "wood": {
+    "provider": "Poly Haven",
+    "asset": "oak_wood_planks",
+    "url": "https://polyhaven.com/a/oak_wood_planks",
+    "tileMeters": 1.2,
+    "files": {
+      "color": 102730,
+      "normal": 1070,
+      "rough": 12406
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license"
+  },
+  "road": {
+    "provider": "ambientCG",
+    "asset": "Asphalt001",
+    "url": "https://ambientcg.com/view?id=Asphalt001",
+    "tileMeters": 2.5,
+    "files": {
+      "color": 339870,
+      "normal": 89590,
+      "rough": 20696
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://docs.ambientcg.com/license/"
+  },
+  "plaster": {
+    "provider": "Poly Haven",
+    "asset": "painted_plaster_wall",
+    "url": "https://polyhaven.com/a/painted_plaster_wall",
+    "tileMeters": 2.0,
+    "files": {
+      "color": 122656,
+      "normal": 27120,
+      "rough": 390
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license"
+  },
+  "concrete": {
+    "provider": "Poly Haven",
+    "asset": "concrete_wall_007",
+    "url": "https://polyhaven.com/a/concrete_wall_007",
+    "tileMeters": 2.16,
+    "files": {
+      "color": 77502,
+      "normal": 11004,
+      "rough": 4576
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license"
+  },
+  "roof": {
+    "provider": "Poly Haven",
+    "asset": "grey_roof_tiles_02",
+    "url": "https://polyhaven.com/a/grey_roof_tiles_02",
+    "tileMeters": 1.5,
+    "files": {
+      "color": 89418,
+      "normal": 42780,
+      "rough": 12012
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license"
+  },
+  "brick": {
+    "provider": "Poly Haven",
+    "asset": "factory_brick",
+    "url": "https://polyhaven.com/a/factory_brick",
+    "tileMeters": 1.5,
+    "files": {
+      "color": 260602,
+      "normal": 66630,
+      "rough": 20506
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license"
+  },
+  "marble": {
+    "provider": "Poly Haven",
+    "asset": "marble_01",
+    "url": "https://polyhaven.com/a/marble_01",
+    "tileMeters": 1.5,
+    "files": {
+      "color": 47540,
+      "normal": 2262,
+      "rough": 2382
+    },
+    "license": "CC0-1.0",
+    "licenseUrl": "https://polyhaven.com/license"
+  }
+}
