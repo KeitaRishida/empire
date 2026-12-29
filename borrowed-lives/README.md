@@ -73,7 +73,7 @@ Existing recovery builds: `borrowed-lives-v020/` and `borrowed-lives-recovery/` 
 
 ## Instructions for a new chat / coding assistant
 
-Read this document and the latest source, then inspect the repository's current state. Continue with the **gameplay and mechanics phase**, not the story or environment phase, unless the owner explicitly changes the order. The owner prefers the assistant to make reasonable design decisions and implement improvements directly in GitHub, while keeping a reliable rollback option. Do not just propose changes when asked to build them. Be explicit about what was actually committed, tested and not verified.
+Read this document and the latest source, then inspect the repository's current state. Continue within the owner's current requested scope. v0.60 was an explicit authorization for environment and visual work; do not extend the story without approval. The owner prefers the assistant to make reasonable design decisions and implement improvements directly in GitHub, while keeping a reliable rollback option. Do not just propose changes when asked to build them. Be explicit about what was actually committed, tested and not verified.
 
 A useful prompt in a new chat:
 
@@ -81,8 +81,8 @@ A useful prompt in a new chat:
 
 ## Development status
 
-- Last documented build: **v0.50.12 — Body & Style**.
-- Current phase: **1 — Gameplay and mechanics**.
+- Last documented build: **v0.60 — Lumen Reimagined**.
+- Current phase: **Authorized visual overhaul (environment)**. The owner explicitly requested a full graphics overhaul on Dec 29; this is not authorization to add story content. Resume mechanics and/or visual polish per owner feedback.
 - Previous release: v0.40.11 — Home Life.
 - Previous updates passed JavaScript syntax and isolated logic checks; full rendered gameplay on the owner's iPad and live deployment have not been confirmed by the assistant. Treat these as open verification tasks, not as guarantees.
 
@@ -377,3 +377,14 @@ Backup: `borrowed-lives-backup-v0.40`. Game commits: `2cd2a4ea35954fba4c77d922e4
 - Wardrobe: use existing textured rigged VRM garment materials (no polygonal clothing overlays), conservative material-name grouping for tops, bottoms, one-piece outfits, shoes and hair. Original material colors retained for reset; coordinated palettes and individual colors preserve geometry, textures, face and body; three saved color looks per identity, save migration and reapplication after model load. Actual garment silhouettes are baked into current avatar assets; these are palette edits, not interchangeable clothing meshes. Some models lack recognizable material groups; unsupported controls are disabled. Complete avatar changes remain a separate legacy option.
 - Body studio: squat workout, balance, yoga, freestyle dance, fashion pose, playful raised-hand pose and heart-like arm pose use existing humanoid bones; timed blended animation with movement cancellation. Four exercise activities have small once-per-day rewards, identity-specific state, and care daily tag. No finger-level pose animation, cloth physics or new models. Camera uses existing character view; expressions, movement styles and prior features retained. Story frozen.
 - 3 HTML scripts compiled; 12 isolated material classification, save migration, pose math and structural checks passed. Actual material coverage, deformation, wardrobe fit and iPad rendering not verified. Backup borrowed-lives-backup-v0.50.11.
+
+
+## v0.60 — Lumen Reimagined
+
+- Owner explicitly requested a major graphics overhaul, with iPad Pro M2 compatibility as the performance target. Existing city footprint, collision geometry, resident identities, VRM assets, model URLs, gameplay, story, touch/keyboard actions, save key, service worker cache and recovery builds remain intact.
+- Six architectural palettes; detailed four-sided window bands and night illumination, stylized roofing and rooftop details. Shared façade atlases and per-instance colors consolidate distant building and roof geometry. Terrain surface maps are generated in memory and projected in world units on streets, paving, grass, sand and water. Ocean surface UV offset is animated. Existing trees use shared sculpted canopy geometry and keep seasonal tinting.
+- Atmospheric gradient sky with animated cloud texture sampling, sun, moon, stars and weather blending; localized directional shadows, fog and wet pavement tint/roughness; textured public and private room floors and warmer interior lighting. Painted car material with compact procedural reflection map on Adaptive; Performance uses standard paint material without the reflection-map generation. Existing car models, customization and damage remain compatible.
+- Refreshed HUD, menu, title screen, touch control palette and large landscape control layout. Graphics modes retain the original stored values: anime = Lumen Adaptive; performance = Lumen Performance; classic = classic architecture/lighting. Adaptive and Performance cap resolution to roughly 2.2M or 1.35M pixels respectively and adapt according to observed rendered frame intervals, with lower limits, hysteresis, reduced shadow-map size, every-other-frame shadow refresh, smaller Performance streaming/visibility distances and no full-screen postprocessing. FPS badge shows render scale. No new large downloads or libraries. This is not an avatar-model replacement.
+- Restored the missing assetErrors map used by the existing model loader and diagnostic menu.
+- Validation: all three executable scripts passed JavaScript syntax checks. A browser with a test renderer (real Three.js scene graph, WebGL substituted because cloud browser GPU access is disabled) initialized the game, loaded an anime avatar, entered/exited an apartment, opened graphics settings and reloaded a saved session in Performance mode. Scene traversal found no invalid mesh positions or missing geometry/material and checked the surface shader injection. Real WebGL shader compilation, rendered appearance, iPad FPS/battery usage, full gameplay and offline mode remain unverified.
+- Backup branch: `borrowed-lives-backup-v0.50.12` (9e32d26f814833f5e4e1150b2dc6020e7ad3fafd). Existing v0.20/v0.13 playable recovery options remain accessible.
